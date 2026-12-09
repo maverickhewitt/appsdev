@@ -1,0 +1,32 @@
+# Analyze + test every app and shared package on each push / PR.
+name: Check
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+      - name: Analyze and test
+        run: |
+          set -e
+          for dir in packages/*/ apps/*/; do
+            [ -f "$dir/pubspec.yaml" ] || continue
+            echo "::group::$dir"
+            (cd "$dir" && flutter pub get && flutter analyze && \
+              if [ -d test ]; then flutter test; fi)
+            echo "::endgroup::"
+          done

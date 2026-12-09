@@ -1,0 +1,20 @@
+name: mav_ads
+description: "MavDevelopment shared AdMob + consent helpers for all apps."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mobile_ads: ^9.2.0
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+

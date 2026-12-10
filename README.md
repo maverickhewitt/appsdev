@@ -13,7 +13,7 @@ scripts/                helper scripts (keystore creation)
 
 | App | Folder | Package | Status |
 |---|---|---|---|
-| Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.0 ready for AdMob IDs + signing |
+| Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.0 — AdMob IDs set, needs signing secrets |
 
 ## Releasing an app (once per app)
 

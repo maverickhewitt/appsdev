@@ -1,16 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Arrow Exit's AdMob ad units.
-///
-/// TODO(before release): create the app + 4 ad units in AdMob and paste the
-/// IDs here, and put the AdMob *App ID* in android/app/build.gradle.kts
-/// (`admobAppId`). Until then release builds show Google test ads (earn $0).
-/// Debug builds always use test ads regardless of these values.
+/// Arrow Exit's AdMob ad units (AdMob app "Arrow Exit").
+/// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
+/// Debug builds always use Google test ads regardless of these values.
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/3209795180',
+  interstitial: 'ca-app-pub-6915194961936975/5284072998',
+  rewarded: 'ca-app-pub-6915194961936975/9031746315',
+  appOpen: 'ca-app-pub-6915194961936975/8625773396',
 );
 
 /// Don't show interstitials until the player has finished this many levels,

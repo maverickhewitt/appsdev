@@ -24,6 +24,7 @@ on:
         type: choice
         options:
           - arrow_exit
+          - sortify
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

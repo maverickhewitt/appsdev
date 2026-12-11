@@ -1,10 +1,14 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Block Fit's AdMob ad units.
-/// TODO(before release): create the AdMob app "Block Fit" and replace these
-/// Google test IDs (and `admobAppId` in android/app/build.gradle.kts).
+/// Block Fit's AdMob ad units (AdMob app "Block Fit").
+/// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-const releaseAdUnits = AdUnitIds.googleTest;
+const releaseAdUnits = AdUnitIds(
+  banner: 'ca-app-pub-6915194961936975/8306811831',
+  interstitial: 'ca-app-pub-6915194961936975/6802158473',
+  rewarded: 'ca-app-pub-6915194961936975/1988815491',
+  appOpen: 'ca-app-pub-6915194961936975/9859566650',
+);
 
 /// No interstitials until the player has finished this many games.
 const firstInterstitialAfterGames = 1;

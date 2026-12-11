@@ -45,21 +45,24 @@ class HudChip extends StatelessWidget {
     return Container(
       height: 44,
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: color ?? s.panel,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: s.outline, width: 3),
         boxShadow: [BoxShadow(color: s.outline, offset: const Offset(0, 4))],
       ),
-      child: DefaultTextStyle.merge(
-        style: const TextStyle(
-          fontFamily: gameFont,
-          fontWeight: FontWeight.w700,
-          fontSize: 18,
-          color: Colors.white,
+      // widthFactor 1: hug the content instead of stretching.
+      child: Align(
+        widthFactor: 1,
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(
+            fontFamily: gameFont,
+            fontWeight: FontWeight.w700,
+            fontSize: 18,
+            color: Colors.white,
+          ),
+          child: child,
         ),
-        child: child,
       ),
     );
   }

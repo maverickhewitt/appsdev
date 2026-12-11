@@ -25,6 +25,7 @@ on:
         options:
           - arrow_exit
           - sortify
+          - prank_call
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

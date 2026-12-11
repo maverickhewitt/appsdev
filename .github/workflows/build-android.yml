@@ -4,14 +4,14 @@
 # pick the app. When it finishes, download the "<app>-aab" artifact and
 # upload the .aab to Play Console.
 #
-# Each app needs 4 repository secrets (Settings → Secrets and variables →
-# Actions), named with the app folder in UPPER CASE as prefix, e.g. for
-# apps/arrow_exit:
-#   ARROW_EXIT_KEYSTORE_BASE64   base64 of the upload keystore (.jks)
-#   ARROW_EXIT_KEYSTORE_PASSWORD
-#   ARROW_EXIT_KEY_ALIAS
-#   ARROW_EXIT_KEY_PASSWORD
-# scripts/new-keystore.sh creates a keystore and sets these for you.
+# Signing: one shared upload key for every app, stored as 4 repository
+# secrets (Settings → Secrets and variables → Actions):
+#   UPLOAD_KEYSTORE_BASE64   base64 of the upload keystore (.jks)
+#   UPLOAD_KEYSTORE_PASSWORD
+#   UPLOAD_KEY_ALIAS
+#   UPLOAD_KEY_PASSWORD
+# Optional per-app override: the same names with the app folder in UPPER
+# CASE as prefix instead of UPLOAD (e.g. ARROW_EXIT_KEYSTORE_BASE64).
 
 name: Build Android App Bundle
 
@@ -54,15 +54,16 @@ jobs:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
           prefix=$(echo "${{ inputs.app }}" | tr '[:lower:]' '[:upper:]')
-          get() { echo "$ALL_SECRETS" | jq -r --arg k "${prefix}_$1" '.[$k] // empty'; }
+          # Per-app secret if set, otherwise the shared UPLOAD_* one.
+          get() { echo "$ALL_SECRETS" | jq -r --arg a "${prefix}_$1" --arg s "UPLOAD_$1" '.[$a] // .[$s] // empty'; }
           ks=$(get KEYSTORE_BASE64); sp=$(get KEYSTORE_PASSWORD)
           ka=$(get KEY_ALIAS);       kp=$(get KEY_PASSWORD)
           missing=0
           for pair in "KEYSTORE_BASE64:$ks" "KEYSTORE_PASSWORD:$sp" "KEY_ALIAS:$ka" "KEY_PASSWORD:$kp"; do
-            if [ -z "${pair#*:}" ]; then echo "::error::Missing secret ${prefix}_${pair%%:*}"; missing=1; fi
+            if [ -z "${pair#*:}" ]; then echo "::error::Missing secret UPLOAD_${pair%%:*}"; missing=1; fi
           done
           if [ "$missing" = 1 ]; then
-            echo "::error::Add the secrets above (see scripts/new-keystore.sh), then run again."
+            echo "::error::Add the secrets above (see README: Signing), then run again."
             exit 1
           fi
           echo "$ks" | base64 --decode > "$RUNNER_TEMP/upload.jks"

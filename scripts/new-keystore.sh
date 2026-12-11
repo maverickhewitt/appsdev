@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Creates an upload keystore for one app and (optionally) stores it in this
-# repo's GitHub secrets so the "Build Android App Bundle" workflow can sign.
+# Creates an upload keystore and (optionally) stores it in this repo's GitHub
+# secrets so the "Build Android App Bundle" workflow can sign.
 #
-# Usage:  scripts/new-keystore.sh arrow_exit
+# Usage:  scripts/new-keystore.sh            -> shared key for all apps (UPLOAD_*)
+#         scripts/new-keystore.sh arrow_exit -> per-app override (ARROW_EXIT_*)
 #
 # Needs: keytool (comes with Java), and optionally the GitHub CLI `gh`
 # (logged in) to set the secrets automatically.
@@ -12,7 +13,7 @@
 # Google support, but that takes days.
 set -euo pipefail
 
-app="${1:?usage: $0 <app folder name, e.g. arrow_exit>}"
+app="${1:-upload}"
 prefix=$(echo "$app" | tr '[:lower:]' '[:upper:]')
 out_dir="${KEYSTORE_DIR:-$HOME/mav-keystores}"
 mkdir -p "$out_dir"

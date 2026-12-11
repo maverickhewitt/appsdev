@@ -13,20 +13,19 @@ scripts/                helper scripts (keystore creation)
 
 | App | Folder | Package | Status |
 |---|---|---|---|
-| Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.0 — AdMob IDs set, needs signing secrets |
-| Sortify: Ball Sort Puzzle | `apps/sortify` | `com.mavdevelopment.sortify` | v1.0.0 — AdMob IDs set, needs signing secrets |
-| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.0 — AdMob IDs set, needs signing secrets |
+| Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.0 — ready (AdMob IDs set) |
+| Sortify: Ball Sort Puzzle | `apps/sortify` | `com.mavdevelopment.sortify` | v1.0.0 — ready (AdMob IDs set) |
+| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.0 — ready (AdMob IDs set) |
 
 ## Releasing an app (once per app)
 
-1. **Create the upload key + GitHub secrets** (on your PC, needs Java; `gh` optional):
-   ```bash
-   scripts/new-keystore.sh arrow_exit
-   ```
-   Back up the `.jks` and password it prints. It sets (or tells you to set)
-   `ARROW_EXIT_KEYSTORE_BASE64`, `ARROW_EXIT_KEYSTORE_PASSWORD`,
-   `ARROW_EXIT_KEY_ALIAS`, `ARROW_EXIT_KEY_PASSWORD` in
-   GitHub → Settings → Secrets and variables → Actions.
+1. **Signing (once for ALL apps):** every app is signed with one shared
+   upload key, stored as 4 repository secrets in GitHub → Settings → Secrets
+   and variables → Actions: `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
+   `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`. New apps need nothing extra.
+   (`scripts/new-keystore.sh` can create a new key if ever needed; an app can
+   override with `<APP_UPPER>_*` secrets.) Keep a backup of the `.jks` and
+   password; with Play App Signing a lost upload key can be reset by Google.
 2. **AdMob:** create the app in AdMob + 4 ad units (Banner, Interstitial,
    Rewarded, App open). Put the unit IDs in `apps/<app>/lib/ads_config.dart` and
    the **App ID** in `apps/<app>/android/app/build.gradle.kts` (`admobAppId`).

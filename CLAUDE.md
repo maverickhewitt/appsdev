@@ -18,8 +18,9 @@
   `android/app/build.gradle.kts` `admobAppId`; test IDs until the owner
   supplies real ones.
 - Signing: `build.gradle.kts` reads `android/key.properties` or
-  `ANDROID_KEYSTORE_*` env vars; CI writes key.properties from secrets
-  `<APP_UPPER>_KEYSTORE_BASE64/_KEYSTORE_PASSWORD/_KEY_ALIAS/_KEY_PASSWORD`.
+  `ANDROID_KEYSTORE_*` env vars; CI writes key.properties from the shared
+  secrets `UPLOAD_KEYSTORE_BASE64/_KEYSTORE_PASSWORD/_KEY_ALIAS/_KEY_PASSWORD`
+  (one upload key for all apps; `<APP_UPPER>_*` secrets override per app).
   When adding an app, add its folder to the `app` choice list in
   `.github/workflows/build-android.yml` and to the README table.
 - Each app needs `store/` with listing.md, icon-512.png,

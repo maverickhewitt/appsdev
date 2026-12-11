@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:mav_ads/mav_ads.dart';
+import 'package:mav_ui/mav_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ads_config.dart';
@@ -108,21 +109,20 @@ class _GameScreenState extends State<GameScreen> {
   // ------------------------------------------------------------------ dialogs
 
   Future<void> _showLevelComplete() async {
-    await showDialog<void>(
+    await showGameDialog<void>(
       context: context,
-      barrierDismissible: false,
-      builder: (ctx) => _ResultDialog(
-        icon: Icons.emoji_events_rounded,
-        iconColor: const Color(0xFFFFD54F),
-        title: 'Level $_level cleared!',
-        subtitle: _hearts == maxHearts ? 'Perfect — no mistakes!' : null,
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Next level'),
-          ),
-        ],
-      ),
+      icon: Icons.emoji_events_rounded,
+      title: 'LEVEL $_level\nCLEARED!',
+      titleColor: GameColors.sun,
+      message: _hearts == maxHearts ? 'Perfect — no mistakes!' : null,
+      actions: (ctx) => [
+        ChunkyButton(
+          label: 'NEXT',
+          icon: Icons.play_arrow_rounded,
+          color: GameColors.lime,
+          onPressed: () => Navigator.of(ctx).pop(),
+        ),
+      ],
     );
     if (!mounted) return;
     void next() => setState(() => _startLevel(_level + 1));
@@ -134,27 +134,29 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _showOutOfHearts() async {
-    final choice = await showDialog<String>(
+    final choice = await showGameDialog<String>(
       context: context,
-      barrierDismissible: false,
-      builder: (ctx) => _ResultDialog(
-        icon: Icons.heart_broken_rounded,
-        iconColor: heartColor,
-        title: 'Out of hearts',
-        subtitle: 'Watch a short video to keep going?',
-        actions: [
-          FilledButton.icon(
-            onPressed: () => Navigator.of(ctx).pop('revive'),
-            icon: const Icon(Icons.ondemand_video_rounded),
-            label: const Text('+1 heart'),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop('retry'),
-            child: const Text('Restart level'),
-          ),
-        ],
-      ),
+      icon: Icons.heart_broken_rounded,
+      iconColor: heartColor,
+      title: 'OUT OF HEARTS',
+      titleColor: GameColors.coral,
+      message: 'Watch a short video to keep going?',
+      actions: (ctx) => [
+        ChunkyButton(
+          label: '+1 Heart',
+          icon: Icons.ondemand_video_rounded,
+          color: GameColors.lime,
+          onPressed: () => Navigator.of(ctx).pop('revive'),
+        ),
+        ChunkyButton(
+          label: 'Restart',
+          icon: Icons.refresh_rounded,
+          color: GameColors.peach,
+          height: 52,
+          fontSize: 20,
+          onPressed: () => Navigator.of(ctx).pop('retry'),
+        ),
+      ],
     );
     if (!mounted) return;
     if (choice == 'revive') {
@@ -195,30 +197,35 @@ class _GameScreenState extends State<GameScreen> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back_rounded),
+                    ChunkyIconButton(
+                      icon: Icons.arrow_back_rounded,
+                      size: 46,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
-                    Text(
-                      'Level $_level',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
+                    const SizedBox(width: 10),
+                    HudChip(child: Text('Level $_level')),
+                    const Spacer(),
+                    HudChip(
+                      child: Row(
+                        children: [
+                          for (var i = 0; i < maxHearts; i++)
+                            Icon(
+                              i < _hearts
+                                  ? Icons.favorite_rounded
+                                  : Icons.favorite_border_rounded,
+                              color: heartColor,
+                              size: 22,
+                            ),
+                        ],
                       ),
                     ),
-                    const Spacer(),
-                    for (var i = 0; i < maxHearts; i++)
-                      Icon(
-                        i < _hearts
-                            ? Icons.favorite_rounded
-                            : Icons.favorite_border_rounded,
-                        color: heartColor,
-                      ),
-                    IconButton(
-                      icon: const Icon(Icons.refresh_rounded),
+                    const SizedBox(width: 10),
+                    ChunkyIconButton(
+                      icon: Icons.refresh_rounded,
+                      size: 46,
                       tooltip: 'Restart',
                       onPressed: _locked ? null : _restart,
                     ),
@@ -227,13 +234,15 @@ class _GameScreenState extends State<GameScreen> {
               ),
               if (_level <= 2)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
                   child: Text(
                     'Tap an arrow to slide it off the board.\n'
                     'Hit another arrow and you lose a heart!',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.75),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white.withValues(alpha: 0.8),
                     ),
                   ),
                 ),
@@ -252,18 +261,19 @@ class _GameScreenState extends State<GameScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(160, 48),
-                  ),
+                padding: const EdgeInsets.only(bottom: 10),
+                child: ChunkyButton(
+                  label: 'Hint',
+                  icon: Icons.lightbulb_rounded,
+                  width: 190,
+                  height: 56,
+                  color: GameColors.sun,
                   onPressed: _locked ? null : _useHint,
-                  icon: Icon(
-                    hints > 0
-                        ? Icons.lightbulb_rounded
-                        : Icons.ondemand_video_rounded,
+                  trailing: _CountBadge(
+                    child: hints > 0
+                        ? Text('$hints')
+                        : const Icon(Icons.play_arrow_rounded, size: 18),
                   ),
-                  label: Text(hints > 0 ? 'Hint ($hints)' : 'Get hints'),
                 ),
               ),
               const MavBannerAd(),
@@ -275,45 +285,29 @@ class _GameScreenState extends State<GameScreen> {
   }
 }
 
-class _ResultDialog extends StatelessWidget {
-  const _ResultDialog({
-    required this.icon,
-    required this.iconColor,
-    required this.title,
-    this.subtitle,
-    required this.actions,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String? subtitle;
-  final List<Widget> actions;
+class _CountBadge extends StatelessWidget {
+  const _CountBadge({required this.child});
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: bgTop,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 72, color: iconColor),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 8),
-              Text(subtitle!, textAlign: TextAlign.center),
-            ],
-            const SizedBox(height: 20),
-            ...actions,
-          ],
+    final outline = GameStyle.of(context).outline;
+    return Container(
+      constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: outline,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: DefaultTextStyle.merge(
+        style: const TextStyle(
+          fontWeight: FontWeight.w700,
+          fontSize: 16,
+          color: Colors.white,
+        ),
+        child: IconTheme.merge(
+          data: const IconThemeData(color: Colors.white),
+          child: child,
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:mav_ads/mav_ads.dart';
+import 'package:mav_ui/mav_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ads_config.dart';
@@ -10,7 +11,6 @@ import '../game/generator.dart';
 import '../game/model.dart';
 import '../game/solver.dart';
 import '../services/progress.dart';
-import '../theme.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -161,21 +161,20 @@ class _GameScreenState extends State<GameScreen> {
 
   Future<void> _showWin() async {
     _haptic(HapticFeedback.heavyImpact);
-    await showDialog<void>(
+    await showGameDialog<void>(
       context: context,
-      barrierDismissible: false,
-      builder: (ctx) => _ResultDialog(
-        icon: Icons.emoji_events_rounded,
-        iconColor: const Color(0xFFFFD54F),
-        title: 'Level $_level complete!',
-        subtitle: '${_history.length} moves',
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Next level'),
-          ),
-        ],
-      ),
+      icon: Icons.emoji_events_rounded,
+      title: 'LEVEL $_level\nCOMPLETE!',
+      titleColor: GameColors.sun,
+      message: '${_history.length} moves',
+      actions: (ctx) => [
+        ChunkyButton(
+          label: 'NEXT',
+          icon: Icons.play_arrow_rounded,
+          color: GameColors.lime,
+          onPressed: () => Navigator.of(ctx).pop(),
+        ),
+      ],
     );
     if (!mounted) return;
     void next() => setState(() => _startLevel(_level + 1));
@@ -187,34 +186,50 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _showStuck() async {
-    final choice = await showDialog<String>(
+    final choice = await showGameDialog<String>(
       context: context,
-      builder: (ctx) => _ResultDialog(
-        icon: Icons.block_rounded,
-        iconColor: const Color(0xFFFF8C1A),
-        title: 'No more moves',
-        subtitle: _extraTubeUsed
-            ? 'Undo a few moves or restart the level.'
-            : 'Get an extra tube to keep going!',
-        actions: [
-          if (!_extraTubeUsed) ...[
-            FilledButton.icon(
-              onPressed: () => Navigator.of(ctx).pop('tube'),
-              icon: const Icon(Icons.ondemand_video_rounded),
-              label: const Text('+1 tube'),
+      dismissible: true,
+      icon: Icons.block_rounded,
+      iconColor: GameColors.peach,
+      title: 'NO MORE MOVES',
+      titleColor: GameColors.peach,
+      message: _extraTubeUsed
+          ? 'Undo a few moves or restart the level.'
+          : 'Get an extra tube to keep going!',
+      actions: (ctx) => [
+        if (!_extraTubeUsed)
+          ChunkyButton(
+            label: '+1 Tube',
+            icon: Icons.ondemand_video_rounded,
+            color: GameColors.lime,
+            onPressed: () => Navigator.of(ctx).pop('tube'),
+          ),
+        Row(
+          children: [
+            Expanded(
+              child: ChunkyButton(
+                label: 'Undo',
+                icon: Icons.undo_rounded,
+                color: GameColors.sky,
+                height: 52,
+                fontSize: 20,
+                onPressed: () => Navigator.of(ctx).pop('undo'),
+              ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(width: 10),
+            Expanded(
+              child: ChunkyButton(
+                label: 'Restart',
+                icon: Icons.refresh_rounded,
+                color: GameColors.peach,
+                height: 52,
+                fontSize: 20,
+                onPressed: () => Navigator.of(ctx).pop('restart'),
+              ),
+            ),
           ],
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop('undo'),
-            child: const Text('Undo'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop('restart'),
-            child: const Text('Restart level'),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
     if (!mounted) return;
     switch (choice) {
@@ -232,41 +247,44 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     final hints = Progress.instance.hints;
+    Widget adBadge() => const Icon(Icons.play_arrow_rounded);
     return Scaffold(
       body: GameBackground(
         child: SafeArea(
           child: Column(
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  Text(
-                    'Level $_level',
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+                child: Row(
+                  children: [
+                    ChunkyIconButton(
+                      icon: Icons.arrow_back_rounded,
+                      size: 46,
+                      onPressed: () => Navigator.of(context).pop(),
                     ),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.refresh_rounded),
-                    tooltip: 'Restart',
-                    onPressed: _locked ? null : _restart,
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    HudChip(child: Text('Level $_level')),
+                    const Spacer(),
+                    ChunkyIconButton(
+                      icon: Icons.refresh_rounded,
+                      size: 46,
+                      tooltip: 'Restart',
+                      onPressed: _locked ? null : _restart,
+                    ),
+                  ],
+                ),
               ),
               if (_level <= 2)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
                   child: Text(
                     'Tap a tube, then tap another to pour.\n'
                     'A ball can only go on the same color or an empty tube.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.75),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white.withValues(alpha: 0.8),
                     ),
                   ),
                 ),
@@ -284,33 +302,52 @@ class _GameScreenState extends State<GameScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
+                padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    _ToolButton(
-                      icon: Icons.undo_rounded,
+                    _Tool(
                       label: 'Undo',
-                      badge: _undos > 0 ? '$_undos' : null,
-                      ad: _undos <= 0,
-                      onTap: _history.isEmpty || _locked ? null : _undo,
+                      child: ChunkyIconButton(
+                        icon: Icons.undo_rounded,
+                        size: 62,
+                        color: GameColors.sky,
+                        badge: _undos > 0 ? Text('$_undos') : adBadge(),
+                        badgeColor: _undos > 0
+                            ? GameColors.sun
+                            : GameColors.lime,
+                        onPressed: _history.isEmpty || _locked ? null : _undo,
+                      ),
                     ),
-                    _ToolButton(
-                      icon: Icons.add_rounded,
-                      label: 'Tube',
-                      ad: true,
-                      onTap: _extraTubeUsed || _locked ? null : _addTube,
+                    _Tool(
+                      label: '+1 Tube',
+                      child: ChunkyIconButton(
+                        icon: Icons.add_rounded,
+                        size: 62,
+                        color: GameColors.mint,
+                        badge: adBadge(),
+                        badgeColor: GameColors.lime,
+                        onPressed: _extraTubeUsed || _locked ? null : _addTube,
+                      ),
                     ),
-                    _ToolButton(
-                      icon: Icons.lightbulb_rounded,
+                    _Tool(
                       label: 'Hint',
-                      badge: hints > 0 ? '$hints' : null,
-                      ad: hints <= 0,
-                      busy: _thinking,
-                      onTap: _locked ? null : _useHint,
+                      child: _thinking
+                          ? const SizedBox(
+                              width: 62,
+                              height: 67,
+                              child: Center(child: CircularProgressIndicator()),
+                            )
+                          : ChunkyIconButton(
+                              icon: Icons.lightbulb_rounded,
+                              size: 62,
+                              color: GameColors.sun,
+                              badge: hints > 0 ? Text('$hints') : adBadge(),
+                              badgeColor: hints > 0
+                                  ? GameColors.coral
+                                  : GameColors.lime,
+                              onPressed: _locked ? null : _useHint,
+                            ),
                     ),
                   ],
                 ),
@@ -324,115 +361,23 @@ class _GameScreenState extends State<GameScreen> {
   }
 }
 
-class _ToolButton extends StatelessWidget {
-  const _ToolButton({
-    required this.icon,
-    required this.label,
-    this.badge,
-    this.ad = false,
-    this.busy = false,
-    required this.onTap,
-  });
-
-  final IconData icon;
+class _Tool extends StatelessWidget {
+  const _Tool({required this.label, required this.child});
   final String label;
-  final String? badge;
-  final bool ad;
-  final bool busy;
-  final VoidCallback? onTap;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onTap != null;
-    return Opacity(
-      opacity: enabled ? 1 : 0.4,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Badge(
-                isLabelVisible: badge != null || ad,
-                backgroundColor: ad ? const Color(0xFF3DDC84) : accent,
-                label: ad
-                    ? const Icon(
-                        Icons.play_arrow_rounded,
-                        size: 12,
-                        color: Colors.black,
-                      )
-                    : Text(
-                        badge ?? '',
-                        style: const TextStyle(color: Colors.black),
-                      ),
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: busy
-                      ? const Padding(
-                          padding: EdgeInsets.all(16),
-                          child: CircularProgressIndicator(strokeWidth: 2.5),
-                        )
-                      : Icon(icon, size: 30),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(label),
-            ],
-          ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        child,
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
-      ),
-    );
-  }
-}
-
-class _ResultDialog extends StatelessWidget {
-  const _ResultDialog({
-    required this.icon,
-    required this.iconColor,
-    required this.title,
-    this.subtitle,
-    required this.actions,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String? subtitle;
-  final List<Widget> actions;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: bgTop,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 72, color: iconColor),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 8),
-              Text(subtitle!, textAlign: TextAlign.center),
-            ],
-            const SizedBox(height: 20),
-            ...actions,
-          ],
-        ),
-      ),
+      ],
     );
   }
 }

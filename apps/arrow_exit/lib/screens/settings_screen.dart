@@ -1,10 +1,10 @@
 import 'package:mav_ads/mav_ads.dart';
+import 'package:mav_ui/mav_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../ads_config.dart';
 import '../services/progress.dart';
-import '../theme.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -21,47 +21,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final p = Progress.instance;
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings'), backgroundColor: bgTop),
       body: GameBackground(
-        child: ListView(
-          children: [
-            SwitchListTile(
-              title: const Text('Vibration'),
-              secondary: const Icon(Icons.vibration_rounded),
-              value: p.vibration,
-              onChanged: (v) => setState(() => p.vibration = v),
-            ),
-            ListTile(
-              leading: const Icon(Icons.star_rounded),
-              title: const Text('Rate Arrow Exit'),
-              onTap: () => _open(playStoreUrl),
-            ),
-            ListTile(
-              leading: const Icon(Icons.apps_rounded),
-              title: const Text('More games'),
-              onTap: () => _open(
-                'https://play.google.com/store/apps/dev?id=8070113529350949317',
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Row(
+                children: [
+                  ChunkyIconButton(
+                    icon: Icons.arrow_back_rounded,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                  const SizedBox(width: 16),
+                  const OutlinedText('Settings', size: 36),
+                ],
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.privacy_tip_rounded),
-              title: const Text('Privacy policy'),
-              onTap: () => _open(privacyPolicyUrl),
-            ),
-            if (MavAds.instance.privacyOptionsRequired)
-              ListTile(
-                leading: const Icon(Icons.manage_accounts_rounded),
-                title: const Text('Privacy settings (ads consent)'),
-                onTap: MavAds.instance.showPrivacyOptions,
+              const SizedBox(height: 24),
+              GamePanel(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: SwitchListTile(
+                  title: const Text(
+                    'Vibration',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                  ),
+                  secondary: const Icon(Icons.vibration_rounded, size: 28),
+                  value: p.vibration,
+                  onChanged: (v) => setState(() => p.vibration = v),
+                ),
               ),
-            const SizedBox(height: 24),
-            Center(
-              child: Text(
-                'Best level: ${p.bestLevel}',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
+              const SizedBox(height: 20),
+              ChunkyButton(
+                label: 'Rate us',
+                icon: Icons.star_rounded,
+                color: GameColors.sun,
+                onPressed: () => _open(playStoreUrl),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              ChunkyButton(
+                label: 'More games',
+                icon: Icons.sports_esports_rounded,
+                color: GameColors.mint,
+                onPressed: () => _open(moreAppsUrl),
+              ),
+              const SizedBox(height: 12),
+              ChunkyButton(
+                label: 'Privacy policy',
+                icon: Icons.privacy_tip_rounded,
+                color: GameColors.lilac,
+                onPressed: () => _open(privacyPolicyUrl),
+              ),
+              if (MavAds.instance.privacyOptionsRequired) ...[
+                const SizedBox(height: 12),
+                ChunkyButton(
+                  label: 'Ad privacy settings',
+                  icon: Icons.manage_accounts_rounded,
+                  color: GameColors.peach,
+                  fontSize: 20,
+                  onPressed: MavAds.instance.showPrivacyOptions,
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

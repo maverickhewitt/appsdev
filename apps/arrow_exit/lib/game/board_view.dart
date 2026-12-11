@@ -245,12 +245,6 @@ class _BoardPainter extends CustomPainter {
       canvas.drawLine(tail, tip, g);
     }
 
-    final body = Paint()
-      ..color = base
-      ..strokeWidth = cell * 0.22
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(tail, neck, body);
-
     final headPath = Path()
       ..moveTo(tip.dx, tip.dy)
       ..lineTo(
@@ -262,12 +256,46 @@ class _BoardPainter extends CustomPainter {
         (neck - perp * cell * 0.3 - d * cell * 0.08).dy,
       )
       ..close();
-    canvas.drawPath(
-      headPath,
+
+    // Sticker look: dark outline + a small drop "lip" under the arrow.
+    final ink = const Color(0xFF0B0D1A).withValues(alpha: opacity);
+    final outlineW = cell * 0.09;
+    for (final dy in [cell * 0.07, 0.0]) {
+      final o = Offset(0, dy);
+      canvas.drawLine(
+        tail + o,
+        neck + o,
+        Paint()
+          ..color = ink
+          ..strokeWidth = cell * 0.22 + outlineW * 2
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawPath(
+        headPath.shift(o),
+        Paint()
+          ..color = ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = outlineW * 2
+          ..strokeJoin = StrokeJoin.round,
+      );
+      canvas.drawPath(headPath.shift(o), Paint()..color = ink);
+    }
+
+    final body = Paint()
+      ..color = base
+      ..strokeWidth = cell * 0.22
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(tail, neck, body);
+    canvas.drawPath(headPath, Paint()..color = base);
+
+    // Glossy highlight along the shaft.
+    canvas.drawLine(
+      tail + perp * cell * 0.04,
+      neck + perp * cell * 0.04 - d * cell * 0.05,
       Paint()
-        ..color = base
-        ..style = PaintingStyle.fill
-        ..strokeJoin = StrokeJoin.round,
+        ..color = Colors.white.withValues(alpha: 0.28 * opacity)
+        ..strokeWidth = cell * 0.05
+        ..strokeCap = StrokeCap.round,
     );
   }
 

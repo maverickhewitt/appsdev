@@ -20,3 +20,6 @@ const playStoreUrl =
 /// TODO(before release): host store/privacy-policy.html (e.g. on your
 /// maverickhewitt.github.io site) and put its URL here and in Play Console.
 const privacyPolicyUrl = 'https://maverickhewitt.github.io/arrow-exit/privacy';
+
+const moreAppsUrl =
+    'https://play.google.com/store/apps/dev?id=8070113529350949317';

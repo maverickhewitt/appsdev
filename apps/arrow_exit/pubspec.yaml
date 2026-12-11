@@ -17,6 +17,8 @@ dependencies:
   google_mobile_ads: ^9.2.0
   mav_ads:
     path: ../../packages/mav_ads
+  mav_ui:
+    path: ../../packages/mav_ui
 
 dev_dependencies:
   flutter_test:

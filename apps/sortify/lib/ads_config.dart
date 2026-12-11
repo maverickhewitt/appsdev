@@ -21,3 +21,6 @@ const playStoreUrl =
 
 /// TODO(before release): host store/privacy-policy.html and put its URL here.
 const privacyPolicyUrl = 'https://maverickhewitt.github.io/sortify/privacy';
+
+const moreAppsUrl =
+    'https://play.google.com/store/apps/dev?id=8070113529350949317';

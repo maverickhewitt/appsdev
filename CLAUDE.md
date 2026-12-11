@@ -9,6 +9,11 @@
   `showInterstitial(onDone:)`, `showRewarded(onReward:)`). Never call
   google_mobile_ads directly from an app. Keep AdMob policy-safe: interstitials
   only at natural breaks, never on launch or mid-gameplay, frequency capped.
+- All UI uses `packages/mav_ui` (game look: `ChunkyButton`, `ChunkyIconButton`,
+  `OutlinedText`, `GamePanel`, `HudChip`, `showGameDialog`, `GameBackground`,
+  Fredoka font via `buildGameTheme(GameStyle(...))`). No plain Material
+  buttons/AppBars/dialogs; each app only picks its colors in `lib/theme.dart`.
+  Game pieces drawn on canvas get the same dark outline + drop "lip".
 - Each app has `lib/ads_config.dart` (ad unit IDs, URLs) and
   `android/app/build.gradle.kts` `admobAppId`; test IDs until the owner
   supplies real ones.

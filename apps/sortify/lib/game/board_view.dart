@@ -237,17 +237,29 @@ class _BoardPainter extends CustomPainter {
         topLeft: Radius.circular(b * 0.15),
         topRight: Radius.circular(b * 0.15),
       );
-      canvas.drawRRect(rr, Paint()..color = const Color(0x18FFFFFF));
+      const ink = Color(0xFF0B0D1A);
+      canvas.drawRRect(
+        rr.shift(Offset(0, b * 0.1)),
+        Paint()..color = ink,
+      ); // drop lip
+      canvas.drawRRect(rr, Paint()..color = const Color(0xFF2E2468));
       canvas.drawRRect(
         rr,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = b * 0.07
+          ..strokeWidth = b * 0.16
+          ..color = ink,
+      );
+      canvas.drawRRect(
+        rr,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = b * 0.06
           ..color = isHint
               ? const Color(0xFFFFE066)
               : done
               ? const Color(0xFF5BE38C)
-              : const Color(0x88FFFFFF),
+              : const Color(0x44FFFFFF),
       );
 
       // Balls
@@ -300,6 +312,11 @@ class _BoardPainter extends CustomPainter {
         ],
         stops: const [0, 0.55, 1],
       ).createShader(Rect.fromCircle(center: c, radius: r));
+    canvas.drawCircle(
+      c,
+      r + layout.ball * 0.05,
+      Paint()..color = const Color(0xFF0B0D1A),
+    );
     canvas.drawCircle(c, r, paint);
   }
 

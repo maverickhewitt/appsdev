@@ -1,15 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Prank Call's AdMob ad units.
-///
-/// TODO(before release): create the "Prank Call" app + 4 ad units in AdMob
-/// and paste the IDs here, and the App ID in android/app/build.gradle.kts
-/// (`admobAppId`). Until then release builds show Google test ads (earn $0).
+/// Prank Call's AdMob ad units (AdMob app "Prank Call").
+/// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
+/// Debug builds always use Google test ads regardless of these values.
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/3941704184',
+  interstitial: 'ca-app-pub-6915194961936975/8978408441',
+  rewarded: 'ca-app-pub-6915194961936975/6623707849',
+  appOpen: 'ca-app-pub-6915194961936975/3997544502',
 );
 
 /// Calls are short, so allow an interstitial after every finished call,

@@ -15,7 +15,7 @@ scripts/                helper scripts (keystore creation)
 |---|---|---|---|
 | Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.0 — AdMob IDs set, needs signing secrets |
 | Sortify: Ball Sort Puzzle | `apps/sortify` | `com.mavdevelopment.sortify` | v1.0.0 — AdMob IDs set, needs signing secrets |
-| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.0 — needs AdMob IDs + signing secrets |
+| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.0 — AdMob IDs set, needs signing secrets |
 
 ## Releasing an app (once per app)
 

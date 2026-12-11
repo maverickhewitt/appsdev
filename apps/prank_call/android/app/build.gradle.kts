@@ -41,9 +41,8 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
-        // TODO(before release): your real AdMob App ID (AdMob > Apps > Prank Call >
-        // App settings). This one is Google's test App ID.
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        // AdMob App ID (AdMob > Apps > Prank Call > App settings).
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-6915194961936975~5254785853"
     }
 
     signingConfigs {

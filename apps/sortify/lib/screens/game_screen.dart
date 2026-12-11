@@ -12,6 +12,14 @@ import '../game/model.dart';
 import '../game/solver.dart';
 import '../services/progress.dart';
 
+/// Top-level so the isolate closure captures only the board snapshot.
+Future<List<(int, int)>?> _solveInBackground(
+  List<List<int>> tubes,
+  int capacity,
+) => Isolate.run(
+  () => solve(Puzzle(tubes, capacity: capacity), maxNodes: 300000),
+);
+
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
 
@@ -131,9 +139,7 @@ class _GameScreenState extends State<GameScreen> {
     setState(() => _thinking = true);
     final snapshot = [for (final t in _puzzle.tubes) List<int>.of(t)];
     final cap = _puzzle.capacity;
-    final path = await Isolate.run(
-      () => solve(Puzzle(snapshot, capacity: cap), maxNodes: 300000),
-    );
+    final path = await _solveInBackground(snapshot, cap);
     if (!mounted) return;
     setState(() => _thinking = false);
     if (path == null || path.isEmpty) {

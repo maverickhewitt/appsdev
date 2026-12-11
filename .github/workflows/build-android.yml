@@ -26,6 +26,7 @@ on:
           - arrow_exit
           - sortify
           - prank_call
+          - bolt_drop
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

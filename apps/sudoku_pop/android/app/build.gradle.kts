@@ -42,7 +42,7 @@ android {
         versionName = flutter.versionName
 
         // AdMob App ID (AdMob > Apps > Sudoku Pop > App settings).
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713" // TODO: Google test id, replace
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-6915194961936975~9899009384"
     }
 
     signingConfigs {

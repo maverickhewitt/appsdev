@@ -20,7 +20,7 @@ scripts/                helper scripts (keystore creation)
 | Block Fit: Block Puzzle Game | `apps/block_fit` | `com.mavdevelopment.blockfit` | v1.0.0 — ready (AdMob IDs set) |
 | Word Seek: Word Search Puzzle | `apps/word_seek` | `com.mavdevelopment.wordseek` | v1.0.0 — ready (AdMob IDs set) |
 | Tile Trio: Triple Match | `apps/tile_trio` | `com.mavdevelopment.tiletrio` | v1.0.0 — ready (AdMob IDs set) |
-| Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.0 — needs AdMob IDs (test IDs in place) |
+| Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.0 — ready (AdMob IDs set) |
 
 ## Releasing an app (once per app)
 

@@ -1,10 +1,14 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Tile Trio's AdMob ad units.
-/// TODO(before release): create the AdMob app "Tile Trio" and replace these
-/// Google test IDs (and `admobAppId` in android/app/build.gradle.kts).
+/// Tile Trio's AdMob ad units (AdMob app "Tile Trio").
+/// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-const releaseAdUnits = AdUnitIds.googleTest;
+const releaseAdUnits = AdUnitIds(
+  banner: 'ca-app-pub-6915194961936975/8055831713',
+  interstitial: 'ca-app-pub-6915194961936975/2320289304',
+  rewarded: 'ca-app-pub-6915194961936975/2376963776',
+  appOpen: 'ca-app-pub-6915194961936975/5516077091',
+);
 
 /// No interstitials until the player has finished this many levels.
 const firstInterstitialAfterLevel = 3;

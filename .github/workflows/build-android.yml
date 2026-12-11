@@ -30,6 +30,7 @@ on:
           - block_fit
           - word_seek
           - tile_trio
+          - sudoku_pop
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

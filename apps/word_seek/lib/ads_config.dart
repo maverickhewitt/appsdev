@@ -1,10 +1,14 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Word Seek's AdMob ad units.
-/// TODO(before release): create the AdMob app "Word Seek" and replace these
-/// Google test IDs (and `admobAppId` in android/app/build.gradle.kts).
+/// Word Seek's AdMob ad units (AdMob app "Word Seek").
+/// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-const releaseAdUnits = AdUnitIds.googleTest;
+const releaseAdUnits = AdUnitIds(
+  banner: 'ca-app-pub-6915194961936975/1149843718',
+  interstitial: 'ca-app-pub-6915194961936975/5986403279',
+  rewarded: 'ca-app-pub-6915194961936975/2872767733',
+  appOpen: 'ca-app-pub-6915194961936975/4185849409',
+);
 
 /// No interstitials until the player has finished this many levels.
 const firstInterstitialAfterLevel = 3;

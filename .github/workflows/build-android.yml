@@ -28,6 +28,7 @@ on:
           - prank_call
           - bolt_drop
           - block_fit
+          - word_seek
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

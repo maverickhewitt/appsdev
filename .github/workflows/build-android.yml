@@ -1,0 +1,147 @@
+# Builds a signed, upload-ready Android App Bundle (.aab) for one app.
+#
+# Run it from GitHub: Actions → "Build Android App Bundle" → Run workflow →
+# pick the app. When it finishes, download the "<app>-aab" artifact and
+# upload the .aab to Play Console.
+#
+# Signing: one shared upload key for every app, stored as 4 repository
+# secrets (Settings → Secrets and variables → Actions):
+#   UPLOAD_KEYSTORE_BASE64   base64 of the upload keystore (.jks)
+#   UPLOAD_KEYSTORE_PASSWORD
+#   UPLOAD_KEY_ALIAS
+#   UPLOAD_KEY_PASSWORD
+# Optional per-app override: the same names with the app folder in UPPER
+# CASE as prefix instead of UPLOAD (e.g. ARROW_EXIT_KEYSTORE_BASE64).
+
+name: Build Android App Bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App to build (folder under apps/)
+        required: true
+        type: choice
+        options:
+          - arrow_exit
+          - sortify
+          - prank_call
+          - bolt_drop
+          - block_fit
+          - word_seek
+          - tile_trio
+          - sudoku_pop
+          - solitaire_joy
+          - dot_link
+      build_number:
+        description: versionCode override (leave empty to use the run number)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/${{ inputs.app }}
+    env:
+      BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up upload keystore
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          prefix=$(echo "${{ inputs.app }}" | tr '[:lower:]' '[:upper:]')
+          # Per-app secret if set, otherwise the shared UPLOAD_* one.
+          get() { echo "$ALL_SECRETS" | jq -r --arg a "${prefix}_$1" --arg s "UPLOAD_$1" '.[$a] // .[$s] // empty'; }
+          ks=$(get KEYSTORE_BASE64); sp=$(get KEYSTORE_PASSWORD)
+          ka=$(get KEY_ALIAS);       kp=$(get KEY_PASSWORD)
+          missing=0
+          for pair in "KEYSTORE_BASE64:$ks" "KEYSTORE_PASSWORD:$sp" "KEY_ALIAS:$ka" "KEY_PASSWORD:$kp"; do
+            if [ -z "${pair#*:}" ]; then echo "::error::Missing secret UPLOAD_${pair%%:*}"; missing=1; fi
+          done
+          if [ "$missing" = 1 ]; then
+            echo "::error::Add the secrets above (see README: Signing), then run again."
+            exit 1
+          fi
+          echo "$ks" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          # Read by android/app/build.gradle.kts; git-ignored.
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=$sp"
+            echo "keyAlias=$ka"
+            echo "keyPassword=$kp"
+          } > android/key.properties
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Warn if still using test ads
+        run: |
+          if grep -q 'ca-app-pub-3940256099942544' lib/ads_config.dart android/app/build.gradle.kts; then
+            echo "::warning::This build still uses Google TEST ad IDs and will earn nothing. Put your real AdMob IDs in lib/ads_config.dart and android/app/build.gradle.kts."
+          fi
+
+      - name: Build signed app bundle
+        run: |
+          flutter build appbundle --release \
+            --build-number="$BUILD_NUMBER" \
+            --obfuscate --split-debug-info=build/symbols
+
+      - name: Verify signature
+        run: |
+          aab=build/app/outputs/bundle/release/app-release.aab
+          keytool -printcert -jarfile "$aab" | grep -E 'Owner|SHA256' | head -3
+          if keytool -printcert -jarfile "$aab" | grep -q 'CN=Android Debug'; then
+            echo "::error::Bundle is signed with the debug key"; exit 1
+          fi
+          version=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          mkdir -p dist
+          cp "$aab" "dist/${{ inputs.app }}-v${version}-${BUILD_NUMBER}.aab"
+          echo "Built versionName $version, versionCode $BUILD_NUMBER" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.app }}-aab-${{ env.BUILD_NUMBER }}
+          path: apps/${{ inputs.app }}/dist/*.aab
+          if-no-files-found: error
+
+      # Upload these to Play Console (App bundle explorer → Downloads →
+      # "Native debug symbols" / deobfuscation) so crash reports are readable.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.app }}-symbols-${{ env.BUILD_NUMBER }}
+          path: |
+            apps/${{ inputs.app }}/build/symbols
+            apps/${{ inputs.app }}/build/app/outputs/mapping/release/mapping.txt
+          if-no-files-found: ignore
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" android/key.properties

@@ -32,6 +32,7 @@ on:
           - tile_trio
           - sudoku_pop
           - solitaire_joy
+          - dot_link
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

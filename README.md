@@ -21,7 +21,7 @@ scripts/                helper scripts (keystore creation)
 | Word Seek: Word Search Puzzle | `apps/word_seek` | `com.mavdevelopment.wordseek` | v1.0.0 — ready (AdMob IDs set) |
 | Tile Trio: Triple Match | `apps/tile_trio` | `com.mavdevelopment.tiletrio` | v1.0.0 — ready (AdMob IDs set) |
 | Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.0 — ready (AdMob IDs set) |
-| Solitaire Joy: Classic Klondike | `apps/solitaire_joy` | `com.mavdevelopment.solitairejoy` | v1.0.0 — needs AdMob IDs (test IDs in place) |
+| Solitaire Joy: Classic Klondike | `apps/solitaire_joy` | `com.mavdevelopment.solitairejoy` | v1.0.0 — ready (AdMob IDs set) |
 
 ## Releasing an app (once per app)
 

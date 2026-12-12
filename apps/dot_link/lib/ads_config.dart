@@ -1,10 +1,14 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Dot Link's AdMob ad units.
+/// Dot Link's AdMob ad units (AdMob app "Dot Link").
 /// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-/// TODO(before release): replace with the real units from AdMob.
-const releaseAdUnits = AdUnitIds.googleTest;
+const releaseAdUnits = AdUnitIds(
+  banner: 'ca-app-pub-6915194961936975/4414089278',
+  interstitial: 'ca-app-pub-6915194961936975/3101007603',
+  rewarded: 'ca-app-pub-6915194961936975/1136868444',
+  appOpen: 'ca-app-pub-6915194961936975/2027599083',
+);
 
 /// No interstitials until the player has finished this many levels.
 const firstInterstitialAfterLevel = 4;

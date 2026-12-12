@@ -45,6 +45,35 @@ scripts/                helper scripts (keystore creation)
    workflow again — the versionCode comes from the workflow run number, so it
    always increases.
 
+## Automatic upload to Google Play (updates only)
+
+Google requires each app's **first** bundle to be uploaded by hand in Play
+Console. After that, the build workflow can upload new builds for you: tick
+**upload_to_play** when you run it, and the bundle goes to the chosen track
+(default: internal testing) as a **draft** release. You then review and roll
+it out in Play Console. Setup, once for all apps:
+
+1. **Google Cloud project:** go to console.cloud.google.com → create (or pick)
+   a project → *APIs & Services → Library* → enable **Google Play Android
+   Developer API**.
+2. **Service account:** *IAM & Admin → Service accounts → Create service
+   account* (e.g. `play-uploader`). No project roles are needed. Open it →
+   *Keys → Add key → Create new key → JSON* and download the file. Treat it
+   like a password.
+3. **Play Console access:** Play Console → *Users and permissions → Invite new
+   users* → paste the service account's email (`...@...iam.gserviceaccount.com`).
+   Under *App permissions* add the apps (or use account permissions for all
+   apps) and allow **Release apps to testing tracks** (plus **Release to
+   production...** only if you will use the production track), and **View app
+   information**. Send the invite; it is accepted automatically. New
+   permissions can take up to a day to start working.
+4. **GitHub secret:** repository → *Settings → Secrets and variables →
+   Actions → New repository secret* → name `PLAY_SERVICE_ACCOUNT_JSON`, value:
+   the whole contents of the JSON key file. Then delete the downloaded file.
+
+Remember to raise `version:` in `pubspec.yaml` for a new release name; the
+versionCode is the workflow run number, so it always goes up.
+
 Debug builds always show Google test ads, so you can test safely.
 
 ## Local development

@@ -37,6 +37,21 @@ on:
         description: versionCode override (leave empty to use the run number)
         required: false
         type: string
+      upload_to_play:
+        description: Also upload to Google Play as a draft (needs PLAY_SERVICE_ACCOUNT_JSON; not for an app's first bundle)
+        required: false
+        type: boolean
+        default: false
+      play_track:
+        description: Google Play track for the draft release
+        required: false
+        type: choice
+        default: internal
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
 
 permissions:
   contents: read
@@ -141,6 +156,23 @@ jobs:
             apps/${{ inputs.app }}/build/symbols
             apps/${{ inputs.app }}/build/app/outputs/mapping/release/mapping.txt
           if-no-files-found: ignore
+
+      - name: Upload draft release to Google Play
+        if: inputs.upload_to_play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_TRACK: ${{ inputs.play_track }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Missing secret PLAY_SERVICE_ACCOUNT_JSON (see README: Automatic upload to Google Play)."
+            exit 1
+          fi
+          package=$(grep -oE 'applicationId *= *"[^"]+"' android/app/build.gradle.kts | sed -E 's/.*"([^"]+)"/\1/')
+          pip install --quiet --disable-pip-version-check google-api-python-client google-auth
+          python3 "$GITHUB_WORKSPACE/.github/scripts/play_upload.py" "$package" \
+            build/app/outputs/bundle/release/app-release.aab "$PLAY_TRACK" \
+            build/app/outputs/mapping/release/mapping.txt
+          echo "Uploaded to Google Play ($PLAY_TRACK track, draft)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove keystore
         if: always()

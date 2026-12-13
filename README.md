@@ -36,8 +36,10 @@ scripts/                helper scripts (keystore creation)
 2. **AdMob:** create the app in AdMob + 4 ad units (Banner, Interstitial,
    Rewarded, App open). Put the unit IDs in `apps/<app>/lib/ads_config.dart` and
    the **App ID** in `apps/<app>/android/app/build.gradle.kts` (`admobAppId`).
-3. **Privacy policy:** host `apps/<app>/store/privacy-policy.html` (e.g. on
-   maverickhewitt.github.io) and put the URL in `ads_config.dart` + Play Console.
+3. **Privacy policy:** add `apps/<app>/store/privacy-policy.html` to the
+   MavDevelopment repo as `<appname>-privacypolicy.html` (live at
+   `https://maverickhewitt.github.io/MavDevelopment/<appname>-privacypolicy.html`)
+   and put that URL in `ads_config.dart` + Play Console.
 4. **Build:** GitHub → Actions → *Build Android App Bundle* → Run workflow →
    pick the app. Download the `<app>-aab-N` artifact (zip) → upload the `.aab`
    to Play Console (internal testing first). Turn on **Play App Signing** (default).

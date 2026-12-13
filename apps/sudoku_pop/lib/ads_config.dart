@@ -16,8 +16,10 @@ const firstInterstitialAfterGames = 1;
 const playStoreUrl =
     'https://play.google.com/store/apps/details?id=com.mavdevelopment.sudokupop';
 
-/// TODO(before release): host store/privacy-policy.html and put its URL here.
-const privacyPolicyUrl = 'https://maverickhewitt.github.io/sudoku-pop/privacy';
+/// Live copy of store/privacy-policy.html in the MavDevelopment repo
+/// (GitHub Pages). Use the same URL in Play Console.
+const privacyPolicyUrl =
+    'https://maverickhewitt.github.io/MavDevelopment/sudokupop-privacypolicy.html';
 
 const moreAppsUrl =
     'https://play.google.com/store/apps/dev?id=8070113529350949317';

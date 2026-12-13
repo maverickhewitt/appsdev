@@ -16,8 +16,10 @@ const firstInterstitialAfterLevel = 4;
 const playStoreUrl =
     'https://play.google.com/store/apps/details?id=com.mavdevelopment.dotlink';
 
-/// TODO(before release): host store/privacy-policy.html and put its URL here.
-const privacyPolicyUrl = 'https://maverickhewitt.github.io/dot-link/privacy';
+/// Live copy of store/privacy-policy.html in the MavDevelopment repo
+/// (GitHub Pages). Use the same URL in Play Console.
+const privacyPolicyUrl =
+    'https://maverickhewitt.github.io/MavDevelopment/dotlink-privacypolicy.html';
 
 const moreAppsUrl =
     'https://play.google.com/store/apps/dev?id=8070113529350949317';

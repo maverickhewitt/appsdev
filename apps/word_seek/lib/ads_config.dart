@@ -16,8 +16,10 @@ const firstInterstitialAfterLevel = 3;
 const playStoreUrl =
     'https://play.google.com/store/apps/details?id=com.mavdevelopment.wordseek';
 
-/// TODO(before release): host store/privacy-policy.html and put its URL here.
-const privacyPolicyUrl = 'https://maverickhewitt.github.io/word-seek/privacy';
+/// Live copy of store/privacy-policy.html in the MavDevelopment repo
+/// (GitHub Pages). Use the same URL in Play Console.
+const privacyPolicyUrl =
+    'https://maverickhewitt.github.io/MavDevelopment/wordseek-privacypolicy.html';
 
 const moreAppsUrl =
     'https://play.google.com/store/apps/dev?id=8070113529350949317';

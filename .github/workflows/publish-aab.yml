@@ -1,0 +1,59 @@
+# Copies the signed .aab files from finished "Build Android App Bundle" runs
+# into the aab-builds branch, so they can be fetched with git when Actions
+# artifact downloads are not reachable.
+#
+# Run it from GitHub: Actions → "Publish bundles to aab-builds" → Run workflow
+# → paste the run IDs (space separated). Each app keeps only its newest .aab
+# in aab-builds/ (older ones stay in the branch history).
+
+name: Publish bundles to aab-builds
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: Build run IDs, space separated
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: aab-builds
+
+      - name: Download bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/dl"
+          for id in $RUN_IDS; do
+            case "$id" in *[!0-9]*) echo "::error::Not a run ID: $id"; exit 1;; esac
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p '*-aab-*' -D "$RUNNER_TEMP/dl/$id"
+          done
+          find "$RUNNER_TEMP/dl" -name '*.aab' -print
+
+      - name: Commit to aab-builds
+        run: |
+          set -e
+          mkdir -p aab-builds
+          for f in $(find "$RUNNER_TEMP/dl" -name '*.aab'); do
+            name=$(basename "$f")
+            app=${name%%-v*}
+            git rm -q --ignore-unmatch "aab-builds/${app}-v"*.aab
+            cp "$f" "aab-builds/$name"
+          done
+          git add aab-builds
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update signed bundles from build runs: ${{ inputs.run_ids }}"
+          git push origin HEAD:aab-builds

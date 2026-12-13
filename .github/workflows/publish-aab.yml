@@ -43,6 +43,8 @@ jobs:
           find "$RUNNER_TEMP/dl" -name '*.aab' -print
 
       - name: Commit to aab-builds
+        env:
+          RUN_IDS: ${{ inputs.run_ids }}
         run: |
           set -e
           mkdir -p aab-builds
@@ -55,5 +57,5 @@ jobs:
           git add aab-builds
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update signed bundles from build runs: ${{ inputs.run_ids }}"
+          git commit -m "Update signed bundles from build runs: $RUN_IDS"
           git push origin HEAD:aab-builds

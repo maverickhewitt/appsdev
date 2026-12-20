@@ -1,15 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Truth Buzz's AdMob ad units.
+/// Truth Buzz's AdMob ad units (AdMob app "Truth Buzz").
 /// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-/// TODO(before release): replace these Google TEST ad unit IDs with your real
-/// AdMob ad unit IDs for "Truth Buzz".
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/5549665837',
+  interstitial: 'ca-app-pub-6915194961936975/4608119259',
+  rewarded: 'ca-app-pub-6915194961936975/3295037585',
+  appOpen: 'ca-app-pub-6915194961936975/2792153905',
 );
 
 /// Keep interstitials comfortable: never on launch, at least 50 seconds apart,

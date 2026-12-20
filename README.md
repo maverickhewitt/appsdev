@@ -23,7 +23,7 @@ scripts/                helper scripts (keystore creation)
 | Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.0 — ready (AdMob IDs set) |
 | Solitaire Joy: Classic Klondike | `apps/solitaire_joy` | `com.mavdevelopment.solitairejoy` | v1.0.0 — ready (AdMob IDs set) |
 | Dot Link: Connect Lines | `apps/dot_link` | `com.mavdevelopment.dotlink` | v1.0.0 — ready (AdMob IDs set) |
-| Truth Buzz: Lie Detector Prank | `apps/truth_buzz` | `com.mavdevelopment.truthbuzz` | v1.0.0 — test AdMob IDs |
+| Truth Buzz: Lie Detector Prank | `apps/truth_buzz` | `com.mavdevelopment.truthbuzz` | v1.0.0 — ready (AdMob IDs set) |
 
 ## Releasing an app (once per app)
 

@@ -23,6 +23,7 @@ scripts/                helper scripts (keystore creation)
 | Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.0 — ready (AdMob IDs set) |
 | Solitaire Joy: Classic Klondike | `apps/solitaire_joy` | `com.mavdevelopment.solitairejoy` | v1.0.0 — ready (AdMob IDs set) |
 | Dot Link: Connect Lines | `apps/dot_link` | `com.mavdevelopment.dotlink` | v1.0.0 — ready (AdMob IDs set) |
+| Puff Orbit: Spin Puzzle | `apps/puff_orbit` | `com.mavdevelopment.pufforbit` | v1.0.0 — Google test ads (all IDs in ads_config.dart) |
 
 ## Releasing an app (once per app)
 

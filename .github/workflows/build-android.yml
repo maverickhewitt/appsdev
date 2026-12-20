@@ -33,6 +33,7 @@ on:
           - sudoku_pop
           - solitaire_joy
           - dot_link
+          - puff_orbit
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

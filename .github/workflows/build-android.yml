@@ -33,6 +33,7 @@ on:
           - sudoku_pop
           - solitaire_joy
           - dot_link
+          - puff_orbit
           - truth_buzz
           - pipe_spin
           - gag_pop

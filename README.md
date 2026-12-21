@@ -26,7 +26,7 @@ scripts/                helper scripts (keystore creation)
 | Truth Buzz: Lie Detector Prank | `apps/truth_buzz` | `com.mavdevelopment.truthbuzz` | v1.0.0 — ready (AdMob IDs set) |
 | Pipe Spin: Flow Connect Puzzle | `apps/pipe_spin` | `com.mavdevelopment.pipespin` | v1.0.0 — ready (AdMob IDs set) |
 | Gag Pop: Hair Clipper & Pranks | `apps/gag_pop` | `com.mavdevelopment.gagpop` | v1.0.0 — ready (AdMob IDs set) |
-| Merge Pop: 2048 Number Puzzle | `apps/merge_pop` | `com.mavdevelopment.mergepop` | v1.0.0 — test AdMob IDs |
+| Merge Pop: 2048 Number Puzzle | `apps/merge_pop` | `com.mavdevelopment.mergepop` | v1.0.0 — ready (AdMob IDs set) |
 
 ## Releasing an app (once per app)
 

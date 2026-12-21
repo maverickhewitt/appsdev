@@ -1,15 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Merge Pop's AdMob ad units.
+/// Merge Pop's AdMob ad units (AdMob app "Merge Pop").
 /// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-/// TODO(before release): replace these Google TEST ad unit IDs with your real
-/// AdMob ad unit IDs for "Merge Pop".
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/8578601546',
+  interstitial: 'ca-app-pub-6915194961936975/1709940864',
+  rewarded: 'ca-app-pub-6915194961936975/9205287501',
+  appOpen: 'ca-app-pub-6915194961936975/8502579927',
 );
 
 /// Policy-safe cadence: interstitial only at natural breaks (new game after

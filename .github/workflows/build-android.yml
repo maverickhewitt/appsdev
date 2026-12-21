@@ -35,6 +35,7 @@ on:
           - dot_link
           - truth_buzz
           - pipe_spin
+          - gag_pop
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

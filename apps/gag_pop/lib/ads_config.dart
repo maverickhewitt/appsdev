@@ -1,15 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-/// Gag Pop's AdMob ad units.
+/// Gag Pop's AdMob ad units (AdMob app "Gag Pop").
 /// The AdMob *App ID* lives in android/app/build.gradle.kts (`admobAppId`).
 /// Debug builds always use Google test ads regardless of these values.
-/// TODO(before release): replace these Google TEST ad unit IDs with your real
-/// AdMob ad unit IDs for "Gag Pop".
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/2157196259',
+  interstitial: 'ca-app-pub-6915194961936975/6277917432',
+  rewarded: 'ca-app-pub-6915194961936975/8165714178',
+  appOpen: 'ca-app-pub-6915194961936975/2314621698',
 );
 
 /// Policy-safe cadence: interstitial only at natural breaks (after a trap or

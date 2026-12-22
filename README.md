@@ -28,6 +28,7 @@ scripts/                helper scripts (keystore creation)
 | Pipe Spin: Flow Connect Puzzle | `apps/pipe_spin` | `com.mavdevelopment.pipespin` | v1.0.0 — ready (AdMob IDs set) |
 | Gag Pop: Hair Clipper & Pranks | `apps/gag_pop` | `com.mavdevelopment.gagpop` | v1.0.0 — ready (AdMob IDs set) |
 | Merge Pop: 2048 Number Puzzle | `apps/merge_pop` | `com.mavdevelopment.mergepop` | v1.0.0 — ready (AdMob IDs set) |
+| Pancake Stack: Syrup Sky Tower | `apps/pancake_stack` | `com.mavdevelopment.pancakestack` | v1.0.0 — test AdMob IDs |
 
 ## Releasing an app (once per app)
 

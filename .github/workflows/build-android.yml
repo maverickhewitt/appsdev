@@ -38,6 +38,7 @@ on:
           - pipe_spin
           - gag_pop
           - merge_pop
+          - pancake_stack
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

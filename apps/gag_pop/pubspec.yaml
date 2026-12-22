@@ -1,7 +1,7 @@
 name: gag_pop
 description: "Gag Pop - hair clipper, air horn & prank soundboard"
 publish_to: 'none'
-version: 1.0.0+4
+version: 1.0.1+4
 
 environment:
   sdk: ^3.14.2

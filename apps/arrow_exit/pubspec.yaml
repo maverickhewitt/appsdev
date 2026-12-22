@@ -3,7 +3,7 @@ description: "Arrow Exit - tap the arrows, clear the board."
 publish_to: 'none'
 
 # versionName+versionCode. CI overrides the code (+N) with the build number.
-version: 1.0.0+1
+version: 1.0.1+1
 
 environment:
   sdk: ^3.14.2

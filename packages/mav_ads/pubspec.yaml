@@ -18,3 +18,11 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
+# An Android plugin only so that android/ (WorkManager version + R8 rules)
+# reaches every app. See android/consumer-rules.pro.
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.mavdevelopment.mav_ads
+        pluginClass: MavAdsPlugin

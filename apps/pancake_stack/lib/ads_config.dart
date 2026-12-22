@@ -1,13 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-// Google TEST AdMob IDs for "Pancake Stack". Swap all 5 IDs here before release.
+// AdMob IDs for "Pancake Stack". Debug builds always use Google test ads.
 // Gradle reads `admobAppId` for the manifest — keep it on one line.
-const admobAppId = 'ca-app-pub-3940256099942544~3347511713';
+const admobAppId = 'ca-app-pub-6915194961936975~5456637811';
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/1009951331',
+  interstitial: 'ca-app-pub-6915194961936975/3444542985',
+  rewarded: 'ca-app-pub-6915194961936975/9650858686',
+  appOpen: 'ca-app-pub-6915194961936975/2906496096',
 );
 
 /// Runs are short, so an interstitial needs both: every third "Play again"

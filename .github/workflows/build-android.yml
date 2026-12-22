@@ -38,6 +38,8 @@ on:
           - pipe_spin
           - gag_pop
           - merge_pop
+          - teacup_hop
+          - sweet_squish
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

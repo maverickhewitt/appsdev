@@ -1,13 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-// Google TEST IDs. Swap in the real ones from AdMob before release.
+// AdMob app "Mochi Hop" (this game's first name). Debug builds use test ads.
 // Gradle reads this declaration for the manifest. Keep it on one line.
-const admobAppId = 'ca-app-pub-3940256099942544~3347511713';
+const admobAppId = 'ca-app-pub-6915194961936975~6250901234';
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/9214589741',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/9986966260',
+  interstitial: 'ca-app-pub-6915194961936975/6047721254',
+  rewarded: 'ca-app-pub-6915194961936975/2076686650',
+  appOpen: 'ca-app-pub-6915194961936975/5138973420',
 );
 
 /// Runs are short, so an interstitial needs both: every third "Play again"

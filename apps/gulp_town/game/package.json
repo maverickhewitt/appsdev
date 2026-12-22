@@ -1,0 +1,16 @@
+{
+  "name": "gulp-town-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "subset-font": "2.10.0"
+  }
+}

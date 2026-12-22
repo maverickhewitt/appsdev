@@ -1,7 +1,7 @@
 name: gulp_town
 description: "Gulp Town - hungry 3D hole game"
 publish_to: 'none'
-version: 1.0.0+31
+version: 1.0.1+31
 
 environment:
   sdk: ^3.14.2

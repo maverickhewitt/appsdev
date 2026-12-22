@@ -9,6 +9,9 @@
   `showInterstitial(onDone:)`, `showRewarded(onReward:)`). Never call
   google_mobile_ads directly from an app. Keep AdMob policy-safe: interstitials
   only at natural breaks, never on launch or mid-gameplay, frequency capped.
+- `packages/mav_ads/android` pins WorkManager and holds the R8 keep rules that
+  stop release builds crashing at launch. Keep both. Debug builds do not run R8,
+  so test the release build: *Build Android App Bundle* opens it on an emulator.
 - All UI uses `packages/mav_ui` (game look: `ChunkyButton`, `ChunkyIconButton`,
   `OutlinedText`, `GamePanel`, `HudChip`, `showGameDialog`, `GameBackground`,
   Fredoka font via `buildGameTheme(GameStyle(...))`). No plain Material
@@ -45,7 +48,8 @@
    `<nameNoUnderscores>-privacypolicy.html`.
 6. Run `flutter analyze` and `flutter test`, push, and open a PR into `main`.
    The owner merges.
-7. Run *Build Android App Bundle* on the branch (versionCode = run number), then
+7. Run *Build Android App Bundle* on the branch with `play_track` = `none`
+   (versionCode = run number; the owner uploads an app's first bundle by hand), then
    *Publish bundles to aab-builds* on `main` with that run's ID.
 
 3D games: write them in Three.js under `apps/<app>/game/`, bundled into one

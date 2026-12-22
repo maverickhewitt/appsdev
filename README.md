@@ -8,29 +8,30 @@ apps/<app_name>/        one Flutter app per folder (package com.mavdevelopment.<
   store/                Play listing text, icon, feature graphic, privacy policy
 packages/mav_ads/       shared AdMob + GDPR consent (UMP) code used by every app
 scripts/                helper scripts (keystore creation)
+.github/scripts/        emulator crash test + Play Console upload used by CI
 .github/workflows/      CI: "Check" on every push, "Build Android App Bundle" on demand
 ```
 
 | App | Folder | Package | Status |
 |---|---|---|---|
-| Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.0 — ready (AdMob IDs set) |
-| Sortify: Ball Sort Puzzle | `apps/sortify` | `com.mavdevelopment.sortify` | v1.0.0 — ready (AdMob IDs set) |
-| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.0 — ready (AdMob IDs set) |
-| Bolt Drop: Screw Puzzle | `apps/bolt_drop` | `com.mavdevelopment.boltdrop` | v1.0.0 — ready (AdMob IDs set) |
-| Block Fit: Block Puzzle Game | `apps/block_fit` | `com.mavdevelopment.blockfit` | v1.0.0 — ready (AdMob IDs set) |
-| Word Seek: Word Search Puzzle | `apps/word_seek` | `com.mavdevelopment.wordseek` | v1.0.0 — ready (AdMob IDs set) |
-| Tile Trio: Triple Match | `apps/tile_trio` | `com.mavdevelopment.tiletrio` | v1.0.0 — ready (AdMob IDs set) |
-| Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.0 — ready (AdMob IDs set) |
-| Solitaire Joy: Classic Klondike | `apps/solitaire_joy` | `com.mavdevelopment.solitairejoy` | v1.0.0 — ready (AdMob IDs set) |
-| Dot Link: Connect Lines | `apps/dot_link` | `com.mavdevelopment.dotlink` | v1.0.0 — ready (AdMob IDs set) |
-| Puff Orbit: Spin Puzzle | `apps/puff_orbit` | `com.mavdevelopment.pufforbit` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Truth Buzz: Lie Detector Prank | `apps/truth_buzz` | `com.mavdevelopment.truthbuzz` | v1.0.0 — ready (AdMob IDs set) |
-| Pipe Spin: Flow Connect Puzzle | `apps/pipe_spin` | `com.mavdevelopment.pipespin` | v1.0.0 — ready (AdMob IDs set) |
-| Gag Pop: Hair Clipper & Pranks | `apps/gag_pop` | `com.mavdevelopment.gagpop` | v1.0.0 — ready (AdMob IDs set) |
-| Merge Pop: 2048 Number Puzzle | `apps/merge_pop` | `com.mavdevelopment.mergepop` | v1.0.0 — ready (AdMob IDs set) |
-| Teacup Hop: Mochi Sky Garden | `apps/teacup_hop` | `com.mavdevelopment.teacuphop` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Sweet Squish: Dessert Merge | `apps/sweet_squish` | `com.mavdevelopment.sweetsquish` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Gulp Town: Hungry Hole | `apps/gulp_town` | `com.mavdevelopment.gulptown` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.1 — ready (AdMob IDs set) |
+| Sortify: Ball Sort Puzzle | `apps/sortify` | `com.mavdevelopment.sortify` | v1.0.1 — ready (AdMob IDs set) |
+| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.1 — ready (AdMob IDs set) |
+| Bolt Drop: Screw Puzzle | `apps/bolt_drop` | `com.mavdevelopment.boltdrop` | v1.0.1 — ready (AdMob IDs set) |
+| Block Fit: Block Puzzle Game | `apps/block_fit` | `com.mavdevelopment.blockfit` | v1.0.1 — ready (AdMob IDs set) |
+| Word Seek: Word Search Puzzle | `apps/word_seek` | `com.mavdevelopment.wordseek` | v1.0.1 — ready (AdMob IDs set) |
+| Tile Trio: Triple Match | `apps/tile_trio` | `com.mavdevelopment.tiletrio` | v1.0.1 — ready (AdMob IDs set) |
+| Sudoku Pop: Classic Sudoku | `apps/sudoku_pop` | `com.mavdevelopment.sudokupop` | v1.0.1 — ready (AdMob IDs set) |
+| Solitaire Joy: Classic Klondike | `apps/solitaire_joy` | `com.mavdevelopment.solitairejoy` | v1.0.1 — ready (AdMob IDs set) |
+| Dot Link: Connect Lines | `apps/dot_link` | `com.mavdevelopment.dotlink` | v1.0.1 — ready (AdMob IDs set) |
+| Puff Orbit: Spin Puzzle | `apps/puff_orbit` | `com.mavdevelopment.pufforbit` | v1.0.1 — AdMob IDs set in ads_config.dart |
+| Truth Buzz: Lie Detector Prank | `apps/truth_buzz` | `com.mavdevelopment.truthbuzz` | v1.0.1 — ready (AdMob IDs set) |
+| Pipe Spin: Flow Connect Puzzle | `apps/pipe_spin` | `com.mavdevelopment.pipespin` | v1.0.1 — ready (AdMob IDs set) |
+| Gag Pop: Hair Clipper & Pranks | `apps/gag_pop` | `com.mavdevelopment.gagpop` | v1.0.1 — ready (AdMob IDs set) |
+| Merge Pop: 2048 Number Puzzle | `apps/merge_pop` | `com.mavdevelopment.mergepop` | v1.0.1 — ready (AdMob IDs set) |
+| Teacup Hop: Mochi Sky Garden | `apps/teacup_hop` | `com.mavdevelopment.teacuphop` | v1.0.1 — AdMob IDs set in ads_config.dart |
+| Sweet Squish: Dessert Merge | `apps/sweet_squish` | `com.mavdevelopment.sweetsquish` | v1.0.1 — AdMob IDs set in ads_config.dart |
+| Gulp Town: Hungry Hole | `apps/gulp_town` | `com.mavdevelopment.gulptown` | v1.0.1 — AdMob IDs set in ads_config.dart |
 
 ## Releasing an app (once per app)
 
@@ -48,12 +49,40 @@ scripts/                helper scripts (keystore creation)
    MavDevelopment repo as `<appname>-privacypolicy.html` (live at
    `https://maverickhewitt.github.io/MavDevelopment/<appname>-privacypolicy.html`)
    and put that URL in `ads_config.dart` + Play Console.
-4. **Build:** GitHub → Actions → *Build Android App Bundle* → Run workflow →
-   pick the app. Download the `<app>-aab-N` artifact (zip) → upload the `.aab`
-   to Play Console (internal testing first). Turn on **Play App Signing** (default).
-5. **Updates:** bump `version:` in `pubspec.yaml` (e.g. `1.0.1+1`) and run the
-   workflow again — the versionCode comes from the workflow run number, so it
-   always increases.
+4. **First build (by hand):** GitHub → Actions → *Build Android App Bundle* →
+   Run workflow → pick the app, track `none`. Download the `<app>-aab-N`
+   artifact (zip) → upload the `.aab` to Play Console (internal testing first).
+   Google only accepts automatic uploads after this first one. Turn on
+   **Play App Signing** (default).
+5. **Updates:** raise `version:` in `pubspec.yaml` (e.g. `1.0.2+1`) and run the
+   workflow again with the Play track you want. The versionCode comes from the
+   workflow run number, so it always increases.
+
+Every build is opened on an Android emulator before it is uploaded, and the run
+fails if the app crashes. Screenshots and logs are in the `<app>-smoke-N` artifact.
+
+## Automatic upload to Play Console
+
+*Build Android App Bundle* uploads the signed bundle to the **play_track** you
+pick (default `internal`) as a **draft** release. It never rolls out and never
+sends anything for review: open the draft in Play Console and do that yourself.
+
+Set up once for all apps:
+
+1. **Google Cloud** (console.cloud.google.com): create or pick a project →
+   *APIs & Services → Library* → enable **Google Play Android Developer API**.
+2. **Service account:** *IAM & Admin → Service Accounts → Create service
+   account* (e.g. `play-uploader`), no project roles. Open it → *Keys → Add key
+   → Create new key → JSON*. Treat the downloaded file like a password.
+3. **Play Console:** *Users and permissions → Invite new users* → the service
+   account's email (`...@....iam.gserviceaccount.com`) → *Account permissions*:
+   **View app information**, **Release apps to testing tracks**, and **Release
+   to production** only if you will pick the `production` track.
+4. **GitHub:** *Settings → Secrets and variables → Actions → New repository
+   secret* → name `PLAY_SERVICE_ACCOUNT_JSON`, value: the whole JSON file. Then
+   delete the downloaded file.
+
+Without the secret, builds still work and show a "NOT uploaded" warning.
 
 Debug builds always show Google test ads, so you can test safely.
 

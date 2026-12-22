@@ -35,7 +35,7 @@ open_app() {
 }
 
 # A signing key only for this test install; the real bundle is not changed.
-[ -f "$work/test.jks" ] || keytool -genkeypair -keystore "$work/test.jks" -storepass android \
+keytool -genkeypair -keystore "$work/test.jks" -storepass android \
   -keypass android -alias test -keyalg RSA -validity 30 -dname CN=SmokeTest 2> /dev/null
 java -jar "$BUNDLETOOL" build-apks --bundle="$aab" --output="$work/app.apks" --mode=universal \
   --ks="$work/test.jks" --ks-pass=pass:android --ks-key-alias=test --key-pass=pass:android \

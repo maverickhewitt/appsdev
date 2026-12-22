@@ -66,6 +66,8 @@ fails if the app crashes. Screenshots and logs are in the `<app>-smoke-N` artifa
 *Build Android App Bundle* uploads the signed bundle to the **play_track** you
 pick (default `internal`) as a **draft** release. It never rolls out and never
 sends anything for review: open the draft in Play Console and do that yourself.
+If the app has changes in review, the upload stops with an error and leaves the
+review alone.
 
 Set up once for all apps:
 

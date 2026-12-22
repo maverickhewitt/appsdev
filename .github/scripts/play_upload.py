@@ -33,15 +33,21 @@ def commit(edits, package: str, edit_id: str) -> None:
     Apps with a rejected or pending update need changesNotSentForReview=true;
     Google refuses that flag for apps where it does not apply. There a plain
     commit is right, and the release is still only a draft.
+
+    Google's default for an app that is in review is to cancel that review and
+    resubmit everything, so always ask for an error instead.
     """
+    args = {
+        "packageName": package,
+        "editId": edit_id,
+        "changesInReviewBehavior": "ERROR_IF_IN_REVIEW",
+    }
     try:
-        edits.commit(
-            packageName=package, editId=edit_id, changesNotSentForReview=True
-        ).execute()
+        edits.commit(**args, changesNotSentForReview=True).execute()
     except HttpError as e:
         if e.status_code != 400 or "changesNotSentForReview" not in str(e):
             raise
-        edits.commit(packageName=package, editId=edit_id).execute()
+        edits.commit(**args).execute()
 
 
 def upload(play, package: str, aab: str, track: str, name: str, mapping) -> int:
@@ -97,7 +103,10 @@ def main() -> int:
         code = upload(play, package, aab, track, name, mapping)
     except HttpError as e:
         print(f"::error::Google Play refused the upload ({e.status_code}): {e.reason}")
-        if e.status_code in (401, 403):
+        if "ALREADY_IN_REVIEW" in str(e) or b"ALREADY_IN_REVIEW" in e.content:
+            print("::error::This app has changes in review. Nothing was changed. Wait for the "
+                  "review to finish, then run the build again.")
+        elif e.status_code in (401, 403):
             print("::error::Check that the Google Play Android Developer API is enabled and "
                   "that the service account is invited in Play Console (Users and permissions).")
         elif e.status_code == 404:

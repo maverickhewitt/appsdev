@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Teacup Hop</title>
+<style>/*STYLE*/</style>
+</head>
+<body data-screen="start">
+<canvas id="scene" aria-label="Teacup Hop game"></canvas>
+<div id="pops" aria-hidden="true"></div>
+
+<div id="score" class="outlined" data-on="play paused">0</div>
+<button id="sound" class="icon" aria-label="Sound on" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M18.6 6.6q4 5.4 0 10.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+</button>
+
+<section id="start" data-on="start">
+  <h1><span class="outlined">Teacup</span><span class="outlined two">Hop</span></h1>
+  <div class="bottom">
+    <span id="best-start" class="chip" hidden></span>
+    <p class="outlined hint">Tap to hop. Hold longer to hop further.</p>
+    <button id="play" class="chunky">Play</button>
+  </div>
+</section>
+<button id="settings" class="icon" data-on="start" aria-label="Settings">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 10.3L21.3 10.4L21.3 13.6L18.4 13.7L17.7 15.3L19.7 17.4L17.4 19.7L15.3 17.7L13.7 18.4L13.6 21.3L10.4 21.3L10.3 18.4L8.7 17.7L6.6 19.7L4.3 17.4L6.3 15.3L5.6 13.7L2.7 13.6L2.7 10.4L5.6 10.3L6.3 8.7L4.3 6.6L6.6 4.3L8.7 6.3L10.3 5.6L10.4 2.7L13.6 2.7L13.7 5.6L15.3 6.3L17.4 4.3L19.7 6.6L17.7 8.7z"/><circle cx="12" cy="12" r="2.6" fill="#fff5e0" stroke="none"/></svg>
+</button>
+
+<section class="center" data-on="over">
+  <div class="card" role="dialog" aria-labelledby="over-title">
+    <h2 id="over-title">Splash!</h2>
+    <p id="over-why"></p>
+    <div id="over-score"></div>
+    <div class="row"><span>Best <b id="over-best"></b></span><span>Sugar stars <b id="over-stars"></b></span></div>
+    <button id="again" class="chunky">Play again</button>
+    <button id="revive" class="chunky mint" hidden>Watch ad to keep going</button>
+  </div>
+</section>
+
+<section class="center" data-on="paused">
+  <div class="card" role="dialog" aria-label="Paused">
+    <h2>Paused</h2>
+    <button id="resume" class="chunky">Keep hopping</button>
+  </div>
+</section>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

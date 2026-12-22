@@ -1,6 +1,11 @@
 // Short synth sounds, made on the fly so there are no audio files to load.
+import { Music } from './music.js';
+
+const VOLUME = 0.5;
 let ctx = null;
 let out = null;
+let music = null;
+let playing = false;
 let muted = false;
 
 const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; // major pentatonic
@@ -14,13 +19,23 @@ export function unlock() {
     if (!Ctx) return;
     ctx = new Ctx();
     out = ctx.createGain();
-    out.gain.value = 0.5;
+    out.gain.value = muted ? 0 : VOLUME;
     out.connect(ctx.destination);
+    music = new Music(ctx, out);
+    music.setPlaying(playing);
   }
   if (ctx.state === 'suspended') ctx.resume();
 }
 
-export const setMuted = (value) => { muted = value; };
+/** The sound button: silences effects and music together. */
+export const setMuted = (value) => {
+  muted = value;
+  if (out) out.gain.setTargetAtTime(muted ? 0 : VOLUME, ctx.currentTime, 0.02);
+};
+export const setPlaying = (value) => {
+  playing = value;
+  if (music) music.setPlaying(value);
+};
 export const suspend = () => { if (ctx) ctx.suspend(); };
 export const wake = () => { if (ctx) ctx.resume(); };
 

@@ -19,6 +19,7 @@ combo. But don't sit around: every cup slowly sinks under Mochi!
 ★ Sugar stars to collect along the way
 ★ Cups that slide as you get further
 ★ A sky that turns from morning to sunset to starry night
+★ Cheerful music-box tune
 ★ Quick runs and an instant restart
 ★ Plays offline
 

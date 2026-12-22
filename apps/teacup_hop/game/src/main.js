@@ -43,6 +43,7 @@ function createWorld() {
 
 function show() {
   document.body.dataset.screen = paused ? 'paused' : mode;
+  audio.setPlaying(mode === 'play');
   $('revive').hidden = !(rewarded && game.canRevive);
   $('best-start').textContent = `Best ${best}`;
   $('best-start').hidden = best === 0;

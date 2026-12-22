@@ -29,6 +29,7 @@ scripts/                helper scripts (keystore creation)
 | Gag Pop: Hair Clipper & Pranks | `apps/gag_pop` | `com.mavdevelopment.gagpop` | v1.0.0 — ready (AdMob IDs set) |
 | Merge Pop: 2048 Number Puzzle | `apps/merge_pop` | `com.mavdevelopment.mergepop` | v1.0.0 — ready (AdMob IDs set) |
 | Teacup Hop: Mochi Sky Garden | `apps/teacup_hop` | `com.mavdevelopment.teacuphop` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Sweet Squish: Dessert Merge | `apps/sweet_squish` | `com.mavdevelopment.sweetsquish` | v1.0.0 — test ads (waiting for AdMob IDs) |
 
 ## Releasing an app (once per app)
 

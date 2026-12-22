@@ -32,7 +32,7 @@ scripts/                helper scripts (keystore creation)
 | Teacup Hop: Mochi Sky Garden | `apps/teacup_hop` | `com.mavdevelopment.teacuphop` | v1.0.1 — AdMob IDs set in ads_config.dart |
 | Sweet Squish: Dessert Merge | `apps/sweet_squish` | `com.mavdevelopment.sweetsquish` | v1.0.1 — AdMob IDs set in ads_config.dart |
 | Gulp Town: Hungry Hole | `apps/gulp_town` | `com.mavdevelopment.gulptown` | v1.0.1 — AdMob IDs set in ads_config.dart |
-| Skyfire Drake: Dragon Rush | `apps/skyfire_drake` | `com.mavdevelopment.skyfiredrake` | v1.0.0 — in progress (test ad IDs) |
+| Skyfire Drake: Dragon Rush | `apps/skyfire_drake` | `com.mavdevelopment.skyfiredrake` | v1.0.0 — AdMob IDs set in ads_config.dart |
 
 ## Releasing an app (once per app)
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Sweet Squish</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body data-screen="start">
+    <canvas id="scene" aria-label="Sweet Squish game"> </canvas>
+    <div id="pops" aria-hidden="true"></div>
+    <div id="nextbox" data-on="play">Next<img id="next" alt="Next dessert" /></div>
+    <div id="score" class="outlined" data-on="play">0</div>
+    <button id="sound" class="icon" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9z" />
+        <path class="on" d="M16 9q2 3 0 6M18.6 6.6q4 5.4 0 10.8" />
+        <path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" />
+      </svg>
+    </button>
+    <button id="shake" class="icon" data-on="play" aria-label="Shake the bowl">
+      <svg viewBox="0 0 24 24">
+        <path d="M7 6v9a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4V6" />
+        <path d="M3 9v5M21 9v5" />
+      </svg>
+      <b id="shake-n">1</b>
+    </button>
+    <button id="settings" class="icon" data-on="start" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M18.4 10.3L21.3 10.4L21.3 13.6L18.4 13.7L17.7 15.3L19.7 17.4L17.4 19.7L15.3 17.7L13.7 18.4L13.6 21.3L10.4 21.3L10.3 18.4L8.7 17.7L6.6 19.7L4.3 17.4L6.3 15.3L5.6 13.7L2.7 13.6L2.7 10.4L5.6 10.3L6.3 8.7L4.3 6.6L6.6 4.3L8.7 6.3L10.3 5.6L10.4 2.7L13.6 2.7L13.7 5.6L15.3 6.3L17.4 4.3L19.7 6.6L17.7 8.7z"
+        />
+        <circle cx="12" cy="12" r="2.6" fill="#fff5e0" stroke="none" />
+      </svg>
+    </button>
+    <div id="bars" data-on="play">
+      <div id="meter" class="bar">
+        <span>Sugar Rush</span>
+      </div>
+      <div id="gift" class="bar">
+        <span>Gift</span>
+      </div>
+    </div>
+    <div id="banner" aria-hidden="true"></div>
+    <div id="ladder" data-on="play"></div>
+    <section id="start" data-on="start">
+      <h1>
+        <span class="outlined">Sweet</span>
+        <span class="outlined two">Squish</span>
+      </h1>
+      <div id="parade"></div>
+      <div class="bottom">
+        <span id="streak" class="chip" hidden> </span>
+        <span id="best" class="chip" hidden> </span>
+        <p class="outlined hint">Drop sweets. Two the same become one!</p>
+        <button id="play" class="chunky">Play</button>
+      </div>
+    </section>
+    <section class="center" data-on="over">
+      <div class="card">
+        <h2 id="o-title"></h2>
+        <div id="o-score"></div>
+        <p id="o-best"></p>
+        <div class="big-row">
+          <img id="o-img" alt="" />
+          <span>Biggest: <b id="o-big"> </b> </span>
+        </div>
+        <button id="again" class="chunky">Play again</button>
+        <button id="rescue" class="chunky mint">Watch ad to save bowl</button>
+      </div>
+    </section>
+    <section class="center" data-on="paused">
+      <div class="card" role="dialog" aria-label="Paused">
+        <h2>Paused</h2>
+        <button id="resume" class="chunky">Keep playing</button>
+      </div>
+    </section>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

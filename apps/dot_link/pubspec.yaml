@@ -1,7 +1,7 @@
 name: dot_link
 description: "Dot Link - connect the dots line puzzle"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+1
 
 environment:
   sdk: ^3.14.2

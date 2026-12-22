@@ -1,8 +1,12 @@
-# Builds a signed, upload-ready Android App Bundle (.aab) for one app.
+# Builds a signed Android App Bundle (.aab) for one app, opens it on an
+# emulator to check that it does not crash, and uploads it to Play Console.
 #
 # Run it from GitHub: Actions → "Build Android App Bundle" → Run workflow →
-# pick the app. When it finishes, download the "<app>-aab" artifact and
-# upload the .aab to Play Console.
+# pick the app and the Play track. The upload is a DRAFT release: nothing is
+# rolled out or sent for review until you do that in Play Console.
+#
+# Play upload: needs the repository secret PLAY_SERVICE_ACCOUNT_JSON (see
+# README). Without it the build still works; download the "<app>-aab" artifact.
 #
 # Signing: one shared upload key for every app, stored as 4 repository
 # secrets (Settings → Secrets and variables → Actions):
@@ -38,17 +42,34 @@ on:
           - pipe_spin
           - gag_pop
           - merge_pop
+          - teacup_hop
+          - sweet_squish
+          - gulp_town
           - pancake_stack
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false
         type: string
+      play_track:
+        description: Play Console track for the draft release ("none" = do not upload)
+        required: true
+        type: choice
+        default: internal
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+          - none
 
 permissions:
   contents: read
 
 env:
   FLUTTER_VERSION: 3.50.2
+  BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
+  BUNDLETOOL_VERSION: 1.18.3
+  BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
 
 jobs:
   build:
@@ -57,8 +78,9 @@ jobs:
     defaults:
       run:
         working-directory: apps/${{ inputs.app }}
-    env:
-      BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
+    outputs:
+      package: ${{ steps.bundle.outputs.package }}
+      version_name: ${{ steps.bundle.outputs.version_name }}
     steps:
       - uses: actions/checkout@v5
 
@@ -121,6 +143,7 @@ jobs:
             --obfuscate --split-debug-info=build/symbols
 
       - name: Verify signature
+        id: bundle
         run: |
           aab=build/app/outputs/bundle/release/app-release.aab
           keytool -printcert -jarfile "$aab" | grep -E 'Owner|SHA256' | head -3
@@ -130,7 +153,11 @@ jobs:
           version=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           mkdir -p dist
           cp "$aab" "dist/${{ inputs.app }}-v${version}-${BUILD_NUMBER}.aab"
-          echo "Built versionName $version, versionCode $BUILD_NUMBER" >> "$GITHUB_STEP_SUMMARY"
+          echo "version_name=$version" >> "$GITHUB_OUTPUT"
+          package=$(sed -nE 's/^ *applicationId *= *"([^"]+)".*/\1/p' android/app/build.gradle.kts)
+          [ -n "$package" ] || { echo "::error::No applicationId in build.gradle.kts"; exit 1; }
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "Built $package versionName $version, versionCode $BUILD_NUMBER" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -151,3 +178,84 @@ jobs:
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.jks" android/key.properties
+
+  # Debug builds skip R8, so only the release bundle shows R8 crashes.
+  # A separate job: the emulator image does not fit next to Flutter + the NDK.
+  smoke-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.app }}-aab-${{ env.BUILD_NUMBER }}
+          path: bundle
+
+      - name: Prepare emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          curl -sSfL -o "$RUNNER_TEMP/bundletool.jar" \
+            "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
+          echo "$BUNDLETOOL_SHA256  $RUNNER_TEMP/bundletool.jar" | sha256sum --check
+
+      - name: Open the release build on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          PACKAGE: ${{ needs.build.outputs.package }}
+          BUNDLETOOL: ${{ runner.temp }}/bundletool.jar
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: .github/scripts/smoke_test.sh "$PACKAGE" bundle/*.aab "$RUNNER_TEMP/smoke"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.app }}-smoke-${{ env.BUILD_NUMBER }}
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: ignore
+
+  play-upload:
+    needs: [build, smoke-test]
+    if: inputs.play_track != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.app }}-*-${{ env.BUILD_NUMBER }}
+          path: dl
+
+      - name: Upload draft release to Play Console
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_TRACK: ${{ inputs.play_track }}
+          PACKAGE: ${{ needs.build.outputs.package }}
+          VERSION_NAME: ${{ needs.build.outputs.version_name }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::warning::NOT uploaded to Play Console: the secret PLAY_SERVICE_ACCOUNT_JSON is not set (see README)."
+            echo "Not uploaded to Play Console: PLAY_SERVICE_ACCOUNT_JSON is not set" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 -m venv "$RUNNER_TEMP/play"
+          "$RUNNER_TEMP/play/bin/pip" install --quiet --disable-pip-version-check \
+            'google-api-python-client>=2.204.1,<3' 'google-auth>=2.20,<3'
+          "$RUNNER_TEMP/play/bin/python" .github/scripts/play_upload.py \
+            "$PACKAGE" "$(find dl -name '*.aab')" "$PLAY_TRACK" \
+            "$VERSION_NAME ($BUILD_NUMBER)" "$(find dl -name mapping.txt)"
+          echo "Uploaded to Play Console: $PLAY_TRACK track, draft (not sent for review)" >> "$GITHUB_STEP_SUMMARY"

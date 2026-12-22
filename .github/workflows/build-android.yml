@@ -40,6 +40,7 @@ on:
           - merge_pop
           - teacup_hop
           - sweet_squish
+          - gulp_town
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

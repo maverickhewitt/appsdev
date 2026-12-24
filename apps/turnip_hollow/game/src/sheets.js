@@ -4,8 +4,12 @@ import * as THREE from 'three';
 import * as C from './core.js';
 import * as M from './models.js';
 
-/** Photographs every item, tool and neighbour once, on a clear background. */
-export function icons(renderer, environment, mat, pixels = 112, only) {
+/**
+ * Pictures of every item, tool and neighbour, on a clear background. Each one is
+ * taken when it is first needed, on the canvas of the game; `after` then puts the
+ * canvas back to its own size. With `only`, a list of names, they are taken at once.
+ */
+export function icons(renderer, environment, mat, { pixels = 112, only, after } = {}) {
   const s = new THREE.Scene(),
     c = new THREE.PerspectiveCamera(20, 1, 0.1, 60),
     lamp = new THREE.DirectionalLight('#fff0d8', 1.2),
@@ -17,11 +21,13 @@ export function icons(renderer, environment, mat, pixels = 112, only) {
   lamp.position.set(-3, 6, 7);
   s.add(lamp, new THREE.HemisphereLight('#fff', '#ffe8c8', 0.55));
   p.width = p.height = pixels;
-  renderer.setPixelRatio(1);
-  renderer.setSize(pixels, pixels, false);
   renderer.setClearColor(0, 0);
-  const snap = (key, make, { turn = 0.35, roll = 0, face = false } = {}) => {
-    if (only && !only.includes(key)) return;
+  const take = (make, { turn = 0.35, roll = 0, face = false }) => {
+    const { width, height } = renderer.domElement;
+    if (width !== pixels || height !== pixels) {
+      renderer.setPixelRatio(1);
+      renderer.setSize(pixels, pixels, false);
+    }
     const o = new THREE.Group();
     make().forEach((m) => o.add(m));
     o.rotation.set(0, turn, roll);
@@ -39,8 +45,17 @@ export function icons(renderer, environment, mat, pixels = 112, only) {
     s.remove(o);
     x.clearRect(0, 0, pixels, pixels);
     x.drawImage(renderer.domElement, 0, 0, pixels, pixels);
-    out[key] = p.toDataURL();
     o.traverse((m) => m.geometry?.dispose());
+    after?.();
+    return p.toDataURL();
+  };
+  const snap = (key, make, pose = {}) => {
+    if (only) {
+      if (only.includes(key)) out[key] = take(make, pose);
+      return;
+    }
+    let picture;
+    Object.defineProperty(out, key, { get: () => (picture ??= take(make, pose)) });
   };
   for (const id of [...Object.keys(C.ITEMS), 'hen', 'cow', 'seed']) snap(id, () => [new THREE.Mesh(M.thing(id), mat)]);
   for (const id in M.TOOL) snap(id, () => [new THREE.Mesh(M.TOOL[id](), mat)], { roll: -0.7, turn: id === 'can' ? 1.2 : 0.9 });

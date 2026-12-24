@@ -93,6 +93,13 @@ await Promise.all([
     await js(() => window.TurnipHollow.setInset(62));
     await p.click('#play');
     const open = (id, more) => js((a) => window.TurnipHollow.debug.open(...a), [id, more]);
+    // No button on a card may cover the words next to it.
+    for (const id of ['shop', 'bag', 'crate', 'bakery', 'seeds']) {
+      await open(id);
+      const wide = await js(() => Math.max(0, ...[...document.querySelectorAll('.item button')].map((b) => b.offsetWidth)));
+      assert.ok(wide < 110, `${id}: a button is ${wide} wide`);
+      assert.ok(await js(() => [...document.querySelectorAll('.item div')].every((d) => d.scrollWidth <= d.clientWidth + 1)), id);
+    }
     await open('shop');
     await p.click('[data-key=buy-turnip]');
     assert.equal((await state()).bag.turnip_seed, 1);

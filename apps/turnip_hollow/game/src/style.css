@@ -160,6 +160,8 @@ section {
 section button,
 .card {
   pointer-events: auto;
+}
+.card {
   width: 100%;
   max-width: 350px;
   padding: 22px 22px 16px;
@@ -711,6 +713,17 @@ body:not([data-screen='play']) :is(#tip, #arrow, #stick) {
 .item button:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--ink);
+}
+.item:has(button + button) {
+  gap: 7px;
+}
+.item button:has(+ button),
+.item button + button {
+  min-width: 46px;
+  padding: 0 6px;
+}
+.item:has(button + button) b {
+  font-size: 15px;
 }
 .item button[disabled] {
   background: #e6dcea;

@@ -95,7 +95,8 @@ const mat = M.vinyl(),
     parent.add(x);
     return x;
   };
-const pictures = icons(renderer, scene.environment, mat);
+let borrowed = false; // a picture was taken on the canvas of the game
+const pictures = icons(renderer, scene.environment, mat, { after: () => (borrowed = true) });
 
 // ---------------------------------------------------------------- the ground: one picture for the whole valley, with holes for the water
 const S = 48,
@@ -896,6 +897,14 @@ function frame(now) {
   }
   step(dt);
   draw(dt);
+  render();
+}
+function render() {
+  if (borrowed) {
+    borrowed = false;
+    size = '';
+    layout();
+  }
   renderer.render(scene, camera);
 }
 /** The big button: the thing in front, again and again while it is held. */
@@ -1258,8 +1267,7 @@ window.TurnipHollow = {
 };
 if (new URLSearchParams(location.search).has('debug')) {
   const debug = (window.TurnipHollow.debug = {
-    pictures,
-    big: (list, px) => icons(renderer, scene.environment, mat, px, list),
+    big: (only, pixels) => icons(renderer, scene.environment, mat, { only, pixels }),
     resize: () => {
       size = '';
       layout();
@@ -1270,7 +1278,7 @@ if (new URLSearchParams(location.search).has('debug')) {
     draw: () => {
       draw(1);
       draw(0.0001);
-      renderer.render(scene, camera);
+      render();
     },
     /** Runs the game ahead without drawing it. */
     skip(seconds) {

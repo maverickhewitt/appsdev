@@ -37,6 +37,7 @@ scripts/                helper scripts (keystore creation)
 | Satay Dash: Night Market Chef | `apps/satay_dash` | `com.mavdevelopment.sataydash` | v1.0.0 — new, still on Google TEST ad IDs |
 | Posy Burst: Garden Rush | `apps/posy_burst` | `com.mavdevelopment.posyburst` | v1.0.0 — new, still on Google TEST ad IDs |
 | Big Beak Dive: Pelican Rush | `apps/big_beak_dive` | `com.mavdevelopment.bigbeakdive` | v1.0.0 — new, still on Google TEST ad IDs |
+| Turnip Hollow: Farm Life 3D | `apps/turnip_hollow` | `com.mavdevelopment.turniphollow` | v1.0.0 — new, still on Google TEST ad IDs |
 
 ## Releasing an app (once per app)
 

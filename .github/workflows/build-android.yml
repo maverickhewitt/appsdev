@@ -46,6 +46,7 @@ on:
           - sweet_squish
           - gulp_town
           - skyfire_drake
+          - otter_ferry
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

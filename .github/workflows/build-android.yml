@@ -48,6 +48,7 @@ on:
           - skyfire_drake
           - otter_ferry
           - satay_dash
+          - posy_burst
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

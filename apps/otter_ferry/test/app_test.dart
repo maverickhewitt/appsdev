@@ -28,9 +28,9 @@ void main() {
   });
 
   test('messages from the game are parsed, junk is ignored', () {
-    final m = GameMessage.parse('{"type":"reward","kind":"gems","on":true}')!;
+    final m = GameMessage.parse('{"type":"reward","kind":"dock","on":true}')!;
     expect(m.type, 'reward');
-    expect(m.text('kind'), 'gems');
+    expect(m.text('kind'), 'dock');
     expect(m.text('missing'), '');
     expect(m.flag('on'), isTrue);
     expect(GameMessage.parse('hello'), isNull);

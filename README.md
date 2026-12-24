@@ -34,6 +34,7 @@ scripts/                helper scripts (keystore creation)
 | Gulp Town: Hungry Hole | `apps/gulp_town` | `com.mavdevelopment.gulptown` | v1.0.1 — AdMob IDs set in ads_config.dart |
 | Skyfire Drake: Dragon Rush | `apps/skyfire_drake` | `com.mavdevelopment.skyfiredrake` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Otter Ferry: Boat Color Jam | `apps/otter_ferry` | `com.mavdevelopment.otterferry` | v1.0.0 — new, still on Google TEST ad IDs |
+| Satay Dash: Night Market Chef | `apps/satay_dash` | `com.mavdevelopment.sataydash` | v1.0.0 — new, still on Google TEST ad IDs |
 
 ## Releasing an app (once per app)
 

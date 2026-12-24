@@ -47,6 +47,7 @@ on:
           - gulp_town
           - skyfire_drake
           - otter_ferry
+          - satay_dash
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

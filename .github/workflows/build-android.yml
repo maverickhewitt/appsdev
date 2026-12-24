@@ -49,6 +49,7 @@ on:
           - otter_ferry
           - satay_dash
           - posy_burst
+          - big_beak_dive
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

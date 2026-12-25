@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>Pawnfall</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body data-screen="start">
+    <canvas id="scene" aria-label="Pawnfall game"> </canvas>
+    <div id="shade"></div>
+    <div id="flash"></div>
+    <div id="pops" aria-hidden="true"></div>
+    <div id="hud" data-on="play promo">
+      <span id="who" class="chip"> </span>
+      <div id="lost"> </div>
+    </div>
+    <div id="wallet" class="chip money" data-on="start army"><i class="coin"></i><span id="coins">0</span></div>
+    <button id="sound" class="icon" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9z" />
+        <path class="on" d="M16 9q2 3 0 6M18.6 6.6q4 5.4 0 10.8" />
+        <path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" />
+      </svg>
+    </button>
+    <button id="settings" class="icon" data-on="start" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M18.4 10.3L21.3 10.4L21.3 13.6L18.4 13.7L17.7 15.3L19.7 17.4L17.4 19.7L15.3 17.7L13.7 18.4L13.6 21.3L10.4 21.3L10.3 18.4L8.7 17.7L6.6 19.7L4.3 17.4L6.3 15.3L5.6 13.7L2.7 13.6L2.7 10.4L5.6 10.3L6.3 8.7L4.3 6.6L6.6 4.3L8.7 6.3L10.3 5.6L10.4 2.7L13.6 2.7L13.7 5.6L15.3 6.3L17.4 4.3L19.7 6.6L17.7 8.7z"
+        />
+        <circle cx="12" cy="12" r="2.6" fill="#fff5e0" stroke="none" />
+      </svg>
+    </button>
+    <button id="pause" class="icon" data-on="play" aria-label="Pause">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5" /></svg>
+    </button>
+    <button id="undo" class="icon" data-on="play" aria-label="Take back">
+      <svg viewBox="0 0 24 24"><path d="M9 5L4 10L9 15M4 10H14a5.500 5.500 0 0 1 0 11H9" stroke-width="3" /></svg><b> </b>
+    </button>
+    <button id="hint" class="icon" data-on="play" aria-label="Hint">
+      <svg viewBox="0 0 24 24"><path d="M9 17c0-3-3.500-4-3.500-8a6.500 6.500 0 0 1 13 0c0 4-3.500 5-3.500 8zM9.500 21h5" stroke-width="2.600" /></svg><b> </b>
+    </button>
+    <div id="low" data-on="play">
+      <p id="tip" class="outlined"> </p>
+      <p id="me" class="outlined"> </p>
+      <div id="row">
+        <button id="prev" class="icon go" aria-label="Previous fighter"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" /></svg></button>
+        <canvas id="map" width="376" height="376" role="button" aria-label="Map of the board"></canvas>
+        <button id="after" class="icon go" aria-label="Next fighter"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20" /></svg></button>
+      </div>
+    </div>
+    <div id="banner" aria-hidden="true"></div>
+    <section id="start" data-on="start">
+      <h1>
+        <span class="outlined">Pawn</span>
+        <span class="outlined two">fall</span>
+      </h1>
+      <div class="bottom">
+        <div id="rival">
+          <button id="r-prev" class="icon" aria-label="Earlier rival"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" /></svg></button>
+          <div class="card"><b id="r-name"> </b><small id="r-says"> </small></div>
+          <button id="r-next" class="icon" aria-label="Next rival"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20" /></svg></button>
+        </div>
+        <button id="play" class="chunky">Fight</button>
+        <button id="duel" class="chunky blue">Two players</button>
+        <button id="s-army" class="chunky mint">My army</button>
+      </div>
+    </section>
+    <section class="center" data-on="promo">
+      <div class="card">
+        <h2>Your pawn made it!</h2>
+        <p>Who does it become?</p>
+        <div id="p-list"> </div>
+      </div>
+    </section>
+    <section class="center" data-on="won">
+      <div class="card">
+        <h2 id="w-title"> </h2>
+        <p id="w-text"> </p>
+        <div id="w-coins" class="earned"> </div>
+        <p id="w-new"> </p>
+        <button id="next" class="chunky">Next match</button>
+        <button id="double" class="chunky mint">Watch ad: double coins</button>
+        <button id="home" class="chunky blue">Home</button>
+      </div>
+    </section>
+    <section id="army" class="center" data-on="army">
+      <div class="card">
+        <h2>My army</h2>
+        <div id="items"> </div>
+        <button id="army-done" class="chunky">Done</button>
+      </div>
+    </section>
+    <section class="center" data-on="paused">
+      <div class="card">
+        <h2>Paused</h2>
+        <button id="resume" class="chunky">Keep fighting</button>
+        <button id="p-settings" class="chunky mint">Settings</button>
+        <button id="leave" class="chunky blue">Home</button>
+      </div>
+    </section>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

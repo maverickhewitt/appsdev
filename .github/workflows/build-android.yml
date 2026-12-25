@@ -52,6 +52,7 @@ on:
           - big_beak_dive
           - turnip_hollow
           - splinter_street
+          - pawnfall
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

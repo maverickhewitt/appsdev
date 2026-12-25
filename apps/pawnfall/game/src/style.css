@@ -46,6 +46,7 @@ body[data-screen='promo'] [data-on~='promo']:not([hidden]),
 body[data-screen='over'] [data-on~='over']:not([hidden]),
 body[data-screen='won'] [data-on~='won']:not([hidden]),
 body[data-screen='army'] [data-on~='army']:not([hidden]),
+body[data-screen='two'] [data-on~='two']:not([hidden]),
 body[data-screen='paused'] [data-on~='paused']:not([hidden]) {
   display: flex !important;
 }
@@ -235,7 +236,7 @@ h1 .two {
   font-size: 18px;
   margin-bottom: 10px;
 }
-#pops {
+.pops {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -306,7 +307,7 @@ h1 .two {
 .bar span {
   position: relative;
 }
-#banner {
+.banner {
   position: fixed;
   left: 0;
   right: 0;
@@ -316,10 +317,10 @@ h1 .two {
   opacity: 0;
   pointer-events: none;
 }
-#banner.go {
+.banner.go {
   animation: banner 1.35s ease-out;
 }
-#banner small {
+.banner small {
   display: block;
   font-size: 0.48em;
   -webkit-text-stroke-width: 5px;
@@ -420,16 +421,16 @@ h1 .two {
 .outlined {
   text-shadow: 0 0.075em 0 var(--ink), 0 0.1em 0.5em #000a;
 }
-#shade,
-#flash {
+.shade,
+.flash {
   position: fixed;
   inset: 0;
   pointer-events: none;
 }
-#shade {
+.shade {
   background: radial-gradient(ellipse at 50% 46%, #0000 50%, #05060ab0 115%);
 }
-#flash {
+.flash {
   background: #000;
   opacity: 0;
 }
@@ -501,7 +502,7 @@ body[data-screen='start'].in-app #wallet {
 #rival button[disabled] {
   opacity: 0.25;
 }
-#hud {
+.hud {
   position: fixed;
   top: var(--top);
   left: 12px;
@@ -511,17 +512,17 @@ body[data-screen='start'].in-app #wallet {
   gap: 8px;
   pointer-events: none;
 }
-#who {
+.who {
   font-size: 16px;
   padding: 6px 14px;
 }
-#lost {
+.lost {
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
   max-width: 190px;
 }
-#lost img {
+.lost img {
   width: 21px;
   height: 21px;
 }
@@ -553,7 +554,7 @@ body[data-screen='start'].in-app #wallet {
 #hint path {
   fill: none;
 }
-#low {
+.low {
   position: fixed;
   left: 12px;
   right: 12px;
@@ -563,48 +564,48 @@ body[data-screen='start'].in-app #wallet {
   gap: 8px;
   pointer-events: none;
 }
-#low.quiet #me,
-#low.quiet .go {
+.low.quiet .me,
+.low.quiet .go {
   visibility: hidden;
 }
-#low.scene {
+.low.scene {
   opacity: 0;
   transition: opacity 0.2s;
 }
-#me {
+.me {
   text-align: center;
   font-size: 21px;
   line-height: 1.15;
 }
-#me small {
+.me small {
   display: block;
   font-size: 14px;
   -webkit-text-stroke-width: 3.5px;
 }
-#tip {
+.tip {
   font-size: 16px;
   -webkit-text-stroke-width: 4px;
   text-align: center;
   color: #f0bb4a;
 }
-#row {
+.row {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-#row .go {
+.row .go {
   position: static;
   width: 62px;
   height: 62px;
   padding: 10px;
   pointer-events: auto;
 }
-#row .go path,
+.row .go path,
 #rival path {
   fill: none;
   stroke-width: 4;
 }
-#map {
+.map {
   width: 150px;
   height: 150px;
   border: 4px solid var(--ink);
@@ -613,15 +614,15 @@ body[data-screen='start'].in-app #wallet {
   pointer-events: auto;
   background: #2c2723;
 }
-.big #map {
+.big .map {
   width: min(94vw, 52vh);
   height: min(94vw, 52vh);
 }
-.big #row {
+.big .row {
   flex-wrap: wrap;
   justify-content: center;
 }
-.big #row .go {
+.big .row .go {
   display: none;
 }
 .pop {
@@ -630,7 +631,7 @@ body[data-screen='start'].in-app #wallet {
 .pop.gold {
   color: #f0bb4a;
 }
-#banner {
+.banner {
   top: 24%;
   color: #f0bb4a;
 }
@@ -673,10 +674,259 @@ body[data-screen='start'].in-app #wallet {
   font-weight: 700;
 }
 @media (max-height: 600px) {
-  #map {
+  .map {
     width: 120px;
     height: 120px;
   }
+}
+/* Nothing in the way of a fight */
+:is(#undo, #hint) {
+  transition: opacity 0.2s;
+}
+.scene :is(#undo, #hint) {
+  opacity: 0;
+}
+body[data-screen='over'] .who {
+  visibility: hidden;
+}
+/* The end of a match */
+.fate {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  text-align: center;
+  font-size: 40px;
+}
+.half::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s;
+  backdrop-filter: grayscale(1) brightness(0.85);
+  background: radial-gradient(transparent 40%, #0009);
+}
+.half.grey::after {
+  opacity: 1;
+}
+#w-best {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.25;
+}
+#w-best img {
+  width: 50px;
+  height: 50px;
+}
+/* Two players */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: #ece4d2;
+  box-shadow: 0 6px 0 var(--ink);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.pick:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.pick b {
+  display: block;
+  font-size: 22px;
+}
+.pick svg {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  fill: #cf9a3c;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pick path {
+  fill: none;
+}
+.seat {
+  margin: 14px 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--mint);
+  font-size: 15px;
+}
+/* What one player sees */
+.half {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+#h1,
+#seam {
+  display: none;
+}
+.split #h0 {
+  top: calc(var(--high) / 2);
+  height: calc(var(--high) / 2);
+  bottom: auto;
+}
+.split #h1 {
+  display: block;
+  height: calc(var(--high) / 2);
+  bottom: auto;
+}
+.split.facing #h1 {
+  transform: rotate(180deg);
+}
+.split #seam {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--high) / 2 - 3px);
+  height: 6px;
+  background: var(--ink);
+}
+.split .hud {
+  top: 12px;
+  left: 0;
+  width: 100%;
+  align-items: center;
+  gap: 5px;
+}
+.split .who.now {
+  background: var(--accent);
+}
+.split .lost img {
+  width: 17px;
+  height: 17px;
+}
+.split .low {
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  gap: 2px;
+}
+.split.facing #h1 .low {
+  bottom: max(8px, env(safe-area-inset-top));
+}
+.split #h0 .low {
+  bottom: max(8px, env(safe-area-inset-bottom));
+}
+.split:not(.facing) #h1 .fate {
+  top: 16px;
+  bottom: auto;
+}
+.split:not(.facing) #h1 .hud {
+  top: max(12px, env(safe-area-inset-top));
+}
+.split .row {
+  width: 100%;
+  justify-content: space-between;
+}
+.split .row .go {
+  width: 54px;
+  height: 54px;
+}
+.split .map {
+  width: 112px;
+  height: 112px;
+  border-width: 3px;
+}
+.split .me {
+  font-size: 17px;
+}
+.split .me small {
+  display: none;
+}
+.split .low.big .me {
+  display: none;
+}
+.split .low.big .row {
+  justify-content: center;
+}
+.split .low.big .map {
+  width: min(94vw, calc(var(--high) / 2 - 20px));
+  height: min(94vw, calc(var(--high) / 2 - 20px));
+}
+.split .banner {
+  top: 26%;
+  font-size: 40px;
+}
+.split .pop {
+  font-size: 30px;
+}
+.split :is(#pause, #undo) {
+  top: calc(var(--high) / 2 - 24px);
+  width: 46px;
+  height: 46px;
+  right: 8px;
+}
+.split #undo {
+  right: auto;
+  left: 8px;
+}
+.split :is(#hint, #sound) {
+  display: none !important;
+}
+.split #promo {
+  top: calc(var(--high) / 2);
+  padding: 8px;
+}
+.split.dark #promo {
+  top: 0;
+  bottom: auto;
+  height: calc(var(--high) / 2);
+}
+.split.dark.facing #promo {
+  transform: rotate(180deg);
+}
+.split #promo .card {
+  padding: 12px;
+}
+.split #promo h2 {
+  font-size: 26px;
+}
+.split #p-list {
+  grid-template-columns: repeat(4, 1fr);
+}
+.split #p-list button {
+  font-size: 13px;
+  padding: 4px;
+}
+.split #p-list img {
+  width: 48px;
+  height: 48px;
+}
+.split #won .card {
+  padding: 14px 18px 8px;
+}
+.split #won :is(p, .earned):empty {
+  display: none;
+}
+.split #won h2 {
+  font-size: 28px;
+}
+.split #won .chunky {
+  height: 52px;
+  font-size: 22px;
 }
 body [hidden][hidden][hidden] {
   display: none !important;

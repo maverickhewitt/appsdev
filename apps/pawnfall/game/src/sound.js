@@ -140,6 +140,34 @@ export const play = {
     knock(260, 0.2, 1.4, 0.8);
     tone(130, 38, 0.35, { v: 0.9 });
   },
+  slap: () => {
+    knock(2600, 0.07, 1.3, 0.8);
+    knock(900, 0.1, 0.6, 1);
+  },
+  bonk: () => {
+    tone(620, 330, 0.22, { v: 0.4, type: 'triangle' });
+    knock(700, 0.08, 0.9, 1.4);
+  },
+  squash: () => {
+    knock(180, 0.3, 1.5, 0.7);
+    tone(300, 60, 0.35, { v: 0.35, type: 'triangle' });
+  },
+  spin: () => [0, 0.09, 0.18].forEach((at) => knock(1300, 0.12, 0.3, 1.4, at)),
+  clink: (v = 0.1) => [2100, 3350, 5200].forEach((f) => tone(f, f * 0.99, 0.3, { v, type: 'triangle' })),
+  star: () => {
+    tone(700, 2600, 0.9, { v: 0.1 });
+    [2600, 3300, 3900].forEach((f, i) => tone(f, f, 0.5, { v: 0.09, type: 'triangle', at: 1.15 + i * 0.07 }));
+  },
+  lift: () => tone(160, 620, 0.9, { v: 0.16, type: 'triangle' }),
+  heart: () => [0, 0.2].forEach((at) => tone(70, 38, 0.18, { v: 0.9, at })),
+  rocket: () => tone(500, 1900, 0.7, { v: 0.035 }),
+  boom: () => {
+    knock(420, 0.6, 0.8, 0.5);
+    tone(110, 40, 0.4, { v: 0.4 });
+    [0.1, 0.18, 0.27].forEach((at) => knock(5200, 0.05, 0.2, 2, at));
+  },
+  bell: () => [0, 1.5].forEach((at) => [98, 196, 233, 294].forEach((f, i) => tone(f, f * 0.996, 2.6, { v: 0.2 / (i + 1), at }))),
+  tick: () => tone(1500, 1700, 0.05, { v: 0.09, type: 'triangle' }),
   fall: () => {
     knock(220, 0.3, 0.8, 0.7);
     knock(1800, 0.12, 0.25, 1, 0.05);

@@ -10,13 +10,28 @@
   </head>
   <body data-screen="start">
     <canvas id="scene" aria-label="Pawnfall game"> </canvas>
-    <div id="shade"></div>
-    <div id="flash"></div>
-    <div id="pops" aria-hidden="true"></div>
-    <div id="hud" data-on="play promo">
-      <span id="who" class="chip"> </span>
-      <div id="lost"> </div>
+    <!-- What one player sees. The second one, for split screen, is a copy. -->
+    <div id="h0" class="half">
+      <div class="shade"></div>
+      <div class="flash"></div>
+      <div class="pops" aria-hidden="true"></div>
+      <div class="hud" data-on="play promo over">
+        <span class="who chip"> </span>
+        <div class="lost"> </div>
+      </div>
+      <div class="low" data-on="play">
+        <p class="tip outlined"> </p>
+        <p class="me outlined"> </p>
+        <div class="row">
+          <button class="prev icon go" aria-label="Previous fighter"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" /></svg></button>
+          <canvas class="map" width="376" height="376" role="button" aria-label="Map of the board"></canvas>
+          <button class="after icon go" aria-label="Next fighter"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20" /></svg></button>
+        </div>
+      </div>
+      <div class="banner" aria-hidden="true"></div>
+      <p class="fate outlined"> </p>
     </div>
+    <i id="seam"></i>
     <div id="wallet" class="chip money" data-on="start army"><i class="coin"></i><span id="coins">0</span></div>
     <button id="sound" class="icon" aria-label="Sound" aria-pressed="true">
       <svg viewBox="0 0 24 24">
@@ -42,16 +57,6 @@
     <button id="hint" class="icon" data-on="play" aria-label="Hint">
       <svg viewBox="0 0 24 24"><path d="M9 17c0-3-3.500-4-3.500-8a6.500 6.500 0 0 1 13 0c0 4-3.500 5-3.500 8zM9.500 21h5" stroke-width="2.600" /></svg><b> </b>
     </button>
-    <div id="low" data-on="play">
-      <p id="tip" class="outlined"> </p>
-      <p id="me" class="outlined"> </p>
-      <div id="row">
-        <button id="prev" class="icon go" aria-label="Previous fighter"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" /></svg></button>
-        <canvas id="map" width="376" height="376" role="button" aria-label="Map of the board"></canvas>
-        <button id="after" class="icon go" aria-label="Next fighter"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20" /></svg></button>
-      </div>
-    </div>
-    <div id="banner" aria-hidden="true"></div>
     <section id="start" data-on="start">
       <h1>
         <span class="outlined">Pawn</span>
@@ -68,18 +73,34 @@
         <button id="s-army" class="chunky mint">My army</button>
       </div>
     </section>
-    <section class="center" data-on="promo">
+    <section id="promo" class="center" data-on="promo">
       <div class="card">
         <h2>Your pawn made it!</h2>
         <p>Who does it become?</p>
         <div id="p-list"> </div>
       </div>
     </section>
-    <section class="center" data-on="won">
+    <section class="center" data-on="two">
+      <div class="card">
+        <h2>Two players</h2>
+        <button id="t-pass" class="pick">
+          <svg viewBox="0 0 48 48"><rect x="15" y="9" width="18" height="30" rx="3" /><path d="M9 17c-4 5-4 10 0 14M5 31h4v-4M39 31c4-5 4-10 0-14M43 17h-4v4" /></svg>
+          <span><b>Pass the phone</b>One big picture. Hand it over after every move.</span>
+        </button>
+        <button id="t-split" class="pick">
+          <svg viewBox="0 0 48 48"><rect x="12" y="4" width="24" height="40" rx="4" /><path d="M12 24h24M19 34h10M19 14h10" /></svg>
+          <span><b>Split screen</b>Both see their own half, all the time.</span>
+        </button>
+        <button id="seats" class="seat" aria-pressed="true">Split screen seats: <b id="seats-is"> </b></button>
+        <button id="t-back" class="chunky blue">Back</button>
+      </div>
+    </section>
+    <section id="won" class="center" data-on="won">
       <div class="card">
         <h2 id="w-title"> </h2>
         <p id="w-text"> </p>
         <div id="w-coins" class="earned"> </div>
+        <div id="w-best"> </div>
         <p id="w-new"> </p>
         <button id="next" class="chunky">Next match</button>
         <button id="double" class="chunky mint">Watch ad: double coins</button>

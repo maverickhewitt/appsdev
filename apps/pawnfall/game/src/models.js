@@ -54,7 +54,7 @@ const dirt = X.texture(X.rough);
 /** Own colours, army colours, metal and glowing parts, a rim of light, and burning away. */
 export function skin(team) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0 });
-  m.userData = { ...team, gone: { value: 0 }, rim: { value: new THREE.Color(0) } };
+  m.userData = { team, gone: { value: 0 }, rim: { value: new THREE.Color(0) } };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uCloth: team.cloth, uTrim: team.trim, uGone: m.userData.gone, uRim: m.userData.rim, uDirt: { value: dirt } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aKind; varying vec2 vKind; varying vec3 vBind;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvKind = aKind; vBind = position;');
@@ -290,9 +290,9 @@ function head(n, { style = 'short', beard = false, slim = false, hood = false, g
 }
 
 // ---------------------------------------------------------------- bodies
-export const BONES = ['hips', 'torso', 'head', 'RU', 'RL', 'RP', 'LU', 'LL', 'LP', 'RT', 'RC', 'LT', 'LC'],
+export const BONES = ['hips', 'torso', 'head', 'RU', 'RL', 'RP', 'LU', 'LL', 'LP', 'RT', 'RC', 'LT', 'LC', 'hat'],
   // parent and place of every joint
-  JOINT = [[-1, 0, 0.95, 0], [0, 0, 1.0, 0], [1, 0, 1.52, 0], [1, -0.21, 1.42, 0], [3, -0.24, 1.14, 0], [4, -0.25, 0.86, 0.02], [1, 0.21, 1.42, 0], [6, 0.24, 1.14, 0], [7, 0.25, 0.86, 0.02], [0, -0.1, 0.92, 0], [9, -0.11, 0.5, 0], [0, 0.1, 0.92, 0], [11, 0.11, 0.5, 0]];
+  JOINT = [[-1, 0, 0.95, 0], [0, 0, 1.0, 0], [1, 0, 1.52, 0], [1, -0.21, 1.42, 0], [3, -0.24, 1.14, 0], [4, -0.25, 0.86, 0.02], [1, 0.21, 1.42, 0], [6, 0.24, 1.14, 0], [7, 0.25, 0.86, 0.02], [0, -0.1, 0.92, 0], [9, -0.11, 0.5, 0], [0, 0.1, 0.92, 0], [11, 0.11, 0.5, 0], [2, 0, 1.72, 0]];
 const ID = Object.fromEntries(BONES.map((b, i) => [b, i]));
 function tie(g, to) {
   const n = g.attributes.position.count,
@@ -372,7 +372,7 @@ export function figure(type, n = 0) {
     }
     const look = [{ style: 'short' }, { style: 'curly', beard: true }, { style: 'mohawk' }, { style: 'long', slim: true }][n % 4];
     add('head', head(n + 1, look));
-    add('head', part(cyl(0.106, 0.108, 0.026, 18, true), '#ffffff', { ...CLOTH, scale: [0.93, 1, 1.06], rotate: [-0.12, 0, 0], at: [0, 1.722, 0.012] }));
+    add('hat', part(cyl(0.106, 0.108, 0.026, 18, true), '#ffffff', { ...CLOTH, scale: [0.93, 1, 1.06], rotate: [-0.12, 0, 0], at: [0, 1.722, 0.012] }));
   }
   if (type === N) {
     trunk('#ffffff', CLOTH);
@@ -392,7 +392,7 @@ export function figure(type, n = 0) {
     add('head', head(n + 5, { style: '', beard: n % 2 === 1 }));
     // A helmet with an open face and a horse's mane.
     const k = HEAD;
-    add('head', [
+    add('hat', [
       part(new THREE.SphereGeometry(1.0 * k, 20, 12, 0.72 + PI / 2, 2 * PI - 1.44, 0, 2.15), '#9299a4', { ...IRON, scale: [0.95, 1.18, 1.1], at: [0, FACE, 0.01] }),
       part(new THREE.SphereGeometry(1.0 * k, 20, 6, 0, 7, 0, 1.12), '#9299a4', { ...IRON, scale: [0.97, 1.2, 1.12], at: [0, FACE + 0.002, 0.01] }),
       part(cube(0.018, 0.1, 0.016), '#7d838d', { ...IRON, at: [0, FACE + 0.03, 0.135] }),
@@ -423,7 +423,7 @@ export function figure(type, n = 0) {
     add('head', head(n + 2, { style: '', beard: 'long', grey: true, hood: true }));
     // Hood and mitre.
     add('head', part(new THREE.SphereGeometry(HEAD * 1.14, 20, 12, 0.6 + PI / 2, 2 * PI - 1.2, 0.3, 2.2), '#c8c8c8', { ...CLOTH, scale: [0.98, 1.12, 1.12], at: [0, FACE - 0.005, 0] }));
-    add('head', [part(lathe([[0.001, 0.29], [0.035, 0.25], [0.082, 0.14], [0.105, 0.03], [0.1, 0]].reverse(), 4).rotateY(PI / 4), '#ffffff', { ...CLOTH, scale: [1.22, 1, 0.9], at: [0, FACE + 0.055, -0.005] }), part(cyl(0.106, 0.11, 0.035, 18, true), '#ffffff', { ...TRIM, scale: [0.95, 1, 1.05], at: [0, FACE + 0.07, 0] }), part(cube(0.016, 0.14, 0.01), '#ffffff', { ...TRIM, rotate: [-0.28, 0, 0], at: [0, FACE + 0.19, 0.068] }), part(cube(0.07, 0.016, 0.01), '#ffffff', { ...TRIM, rotate: [-0.28, 0, 0], at: [0, FACE + 0.2, 0.066] })]);
+    add('hat', [part(lathe([[0.001, 0.29], [0.035, 0.25], [0.082, 0.14], [0.105, 0.03], [0.1, 0]].reverse(), 4).rotateY(PI / 4), '#ffffff', { ...CLOTH, scale: [1.22, 1, 0.9], at: [0, FACE + 0.055, -0.005] }), part(cyl(0.106, 0.11, 0.035, 18, true), '#ffffff', { ...TRIM, scale: [0.95, 1, 1.05], at: [0, FACE + 0.07, 0] }), part(cube(0.016, 0.14, 0.01), '#ffffff', { ...TRIM, rotate: [-0.28, 0, 0], at: [0, FACE + 0.19, 0.068] }), part(cube(0.07, 0.016, 0.01), '#ffffff', { ...TRIM, rotate: [-0.28, 0, 0], at: [0, FACE + 0.2, 0.066] })]);
     add('torso', part(lathe([[0.085, 1.56], [0.17, 1.47], [0.235, 1.38]].reverse(), 18), '#c8c8c8', { ...CLOTH, scale: [1, 1, 0.75] }));
     prop('R', 'staff');
   }
@@ -445,7 +445,7 @@ export function figure(type, n = 0) {
     }
     add('head', head(n + 3, { style: '', beard: true }));
     // A helmet like the top of a tower.
-    add('head', [part(cyl(0.128, 0.122, 0.13, 20, true), '#6a6e76', { ...IRON, at: [0, FACE + 0.1, 0.01] }), part(cyl(0.128, 0.128, 0.01, 20), '#3b3d43', { ...IRON, at: [0, FACE + 0.15, 0.01] }), Array.from({ length: 7 }, (_, i) => part(cube(0.052, 0.055, 0.026), '#6a6e76', { ...IRON, rotate: [0, (i / 7) * 2 * PI, 0], at: [Math.sin((i / 7) * 2 * PI) * 0.12, FACE + 0.19, 0.01 + Math.cos((i / 7) * 2 * PI) * 0.12] })), part(cyl(0.131, 0.128, 0.022, 20, true), '#ffffff', { ...TRIM, at: [0, FACE + 0.045, 0.01] }), part(new THREE.SphereGeometry(0.12, 18, 8, 0.85 + PI / 2, 2 * PI - 1.7, 1.2, 1.1), '#565a62', { ...IRON, scale: [1, 1.1, 1.05], at: [0, FACE + 0.02, 0.01] })]);
+    add('hat', [part(cyl(0.128, 0.122, 0.13, 20, true), '#6a6e76', { ...IRON, at: [0, FACE + 0.1, 0.01] }), part(cyl(0.128, 0.128, 0.01, 20), '#3b3d43', { ...IRON, at: [0, FACE + 0.15, 0.01] }), Array.from({ length: 7 }, (_, i) => part(cube(0.052, 0.055, 0.026), '#6a6e76', { ...IRON, rotate: [0, (i / 7) * 2 * PI, 0], at: [Math.sin((i / 7) * 2 * PI) * 0.12, FACE + 0.19, 0.01 + Math.cos((i / 7) * 2 * PI) * 0.12] })), part(cyl(0.131, 0.128, 0.022, 20, true), '#ffffff', { ...TRIM, at: [0, FACE + 0.045, 0.01] }), part(new THREE.SphereGeometry(0.12, 18, 8, 0.85 + PI / 2, 2 * PI - 1.7, 1.2, 1.1), '#565a62', { ...IRON, scale: [1, 1.1, 1.05], at: [0, FACE + 0.02, 0.01] })]);
     prop('R', 'hammer');
   }
   if (type === Q) {
@@ -467,7 +467,7 @@ export function figure(type, n = 0) {
       prop(s, 'pistol');
     }
     add('head', head(n + 6, { style: 'long', slim: true }));
-    add('head', crown(0.1, 0.075, 8));
+    add('hat', crown(0.1, 0.075, 8));
     add('torso', part(new THREE.LatheGeometry([[0.075, 1.5], [0.12, 1.56], [0.15, 1.64]].map((p) => new THREE.Vector2(...p)), 16, 0.9, 2 * PI - 1.8), '#ffffff', { ...CLOTH, at: [0, 0, -0.02] }));
   }
   if (type === K) {
@@ -483,7 +483,7 @@ export function figure(type, n = 0) {
       leg(s, '#2f2823', {}, '#35221a');
     }
     add('head', head(n + 4, { style: 'long', beard: 'long', grey: n % 2 === 0 }));
-    add('head', crown(0.112, 0.1, 6, true));
+    add('hat', crown(0.112, 0.1, 6, true));
     // Fur collar and a heavy cape.
     add('torso', Array.from({ length: 14 }, (_, i) => {
       const a = 0.45 + (i / 13) * (2 * PI - 0.9);
@@ -540,6 +540,45 @@ export function fighter(type, team, n) {
   mesh.boundingSphere = new THREE.Sphere(V(0, 1, 0), 2.6);
   mesh.userData = { bones: Object.fromEntries(BONES.map((b, i) => [b, bones[i]])), size };
   return mesh;
+}
+
+const shed = new Map();
+/** Takes a hat or weapon off a fighter: it becomes a thing of its own, or null if there is none. */
+export function loosen(mesh, name) {
+  const { geometry: g } = mesh,
+    { bones, size } = mesh.userData,
+    key = g.uuid + name;
+  if (!shed.has(key)) {
+    const id = ID[name],
+      si = g.attributes.skinIndex,
+      keep = [];
+    for (let i = 0; i < si.count; i += 3) if (si.getX(i) === id) keep.push(i, i + 1, i + 2);
+    let out = null;
+    if (keep.length) {
+      out = new THREE.BufferGeometry();
+      for (const k of ['position', 'normal', 'color', 'aKind']) {
+        const a = g.attributes[k],
+          n = a.itemSize,
+          b = new Float32Array(keep.length * n);
+        keep.forEach((v, i) => {
+          for (let c = 0; c < n; c++) b[i * n + c] = a.array[v * n + c];
+        });
+        out.setAttribute(k, new THREE.BufferAttribute(b, n));
+      }
+      out.translate(...JOINT[id].slice(1).map((v) => -v * size));
+    }
+    shed.set(key, out);
+  }
+  const geo = shed.get(key),
+    bone = bones[name];
+  if (!geo || bone.scale.x < 0.5) return null;
+  const m = new THREE.Mesh(geo, skin(mesh.material.userData.team));
+  bone.updateWorldMatrix(true, false);
+  bone.matrixWorld.decompose(m.position, m.quaternion, m.scale);
+  m.scale.setScalar(1);
+  bone.scale.setScalar(0.0001);
+  m.castShadow = true;
+  return m;
 }
 
 // ---------------------------------------------------------------- the arena

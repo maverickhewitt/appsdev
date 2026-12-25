@@ -29,8 +29,8 @@ async function take(width, height, scale, act, bare) {
     const { debug } = window.Pawnfall;
     if (b) for (const s in debug.on) debug.on[s].tag.material.visible = false;
     debug.draw();
-    document.getElementById('pops').textContent = '';
-    document.getElementById('banner').className = '';
+    for (const e of document.querySelectorAll('.pops')) e.textContent = '';
+    for (const e of document.querySelectorAll('.banner')) e.className = 'banner';
   }, bare);
   const image = (await p.screenshot({ animations: 'allow' })).toString('base64');
   await p.close();
@@ -125,22 +125,26 @@ const all = {
       shot(2, 'Every fighter', 'takes a piece in their own style', () => {
         const { debug } = window.Pawnfall;
         debug.go('r2qkb1r/ppp2ppp/2n5/3np3/3P4/2N5/PPP2PPP/R1B1K2R w KQkq - 0 1', 'd4', { rival: 1 });
+        debug.how = 0;
         debug.move('d4', 'e5');
-        debug.skip(1.33);
+        while (!debug.dying.length) debug.skip(1 / 60);
+        debug.skip(0.5);
       }),
     ]);
     await Promise.all([
       shot(3, 'Aim. Fire. Check!', 'Pistols, lightning, hammer and more', () => {
         const { debug } = window.Pawnfall;
         debug.go('r1b1k2r/ppp2ppp/2n5/3n4/8/2N5/PPP2PPP/R1BQK2R w KQkq - 0 1', 'd1', { rival: 6, place: 2 });
+        debug.how = 2;
         debug.move('d1', 'd5');
-        debug.skip(0.72);
+        debug.skip(1.72);
       }),
-      shot(4, 'Bring them down', 'Eight rivals, three arenas', () => {
+      shot(4, 'Two players', 'Split the screen or pass the phone', () => {
         const { debug } = window.Pawnfall;
-        debug.go('6k1/8/5KQ1/8/8/8/8/8 w - - 0 1', 'g6', { rival: 3, place: 1 });
-        debug.move('g6', 'g7');
-        debug.skip(5.7);
+        debug.go('r2qk2r/ppp2ppp/2n1b3/3np3/1b1P4/2N2N2/PPP1BPPP/R1BQK2R w KQkq - 0 1', 'f3', { two: 'split', place: 1 });
+        debug.how = 0;
+        debug.move('f3', 'e5');
+        debug.skip(1.6);
       }),
     ]);
   },

@@ -3,7 +3,7 @@
 **App name (30 chars max):** Pawnfall: POV Human Chess
 
 **Short description (80 chars max):**
-Real chess seen through the eyes of your pieces. Punch, slash, shoot and kick!
+Chess through the eyes of your pieces. Punch, slash, shoot. Split screen too!
 
 **Full description:**
 Look up. That is the enemy king across the court, and you are a pawn. Pawnfall is
@@ -11,13 +11,16 @@ real chess with human fighters, played in first person from the eyes of any piec
 you choose.
 
 ★ Be any fighter: jump from body to body before every move
-★ Six ways to take a piece: fists, sword leap, lightning, war hammer, pistols and
-  the royal boot
+★ Eighteen finishing moves, three for every fighter: spinning punches, sword leaps,
+  thunderbolts, a hammer swing that sends them over the wall, a camera that rides the
+  bullet, and the royal boot
 ★ When one of yours is taken, you see it coming
 ★ Real chess rules: castling, en passant, promotion, check and checkmate
 ★ Eight rivals, from a page who just carries the helmets to the Hollow King
 ★ Three arenas: Torch Court, Winter Abbey and Ember Keep
-★ Two players on one phone
+★ Checkmate is a scene of its own: the crown rolls, their army falls, yours cheers
+★ Two players on one phone: split screen, face to face or side by side, or one big
+  picture that you pass on after every move
 ★ A clear map of the board, hints and take-backs for beginners
 ★ New colours for your army. Your open match is saved. Works offline
 

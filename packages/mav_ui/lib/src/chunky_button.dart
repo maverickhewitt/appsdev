@@ -71,6 +71,7 @@ class _ChunkyButtonState extends State<ChunkyButton> {
       radius: widget.radius,
       face: face,
       outline: s.outline,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -155,6 +156,8 @@ class _ChunkyIconButtonState extends State<ChunkyIconButton> {
       radius: widget.size * 0.32,
       face: face,
       outline: s.outline,
+      // Side padding would leave a small button too narrow for its icon.
+      padding: EdgeInsets.zero,
       child: Icon(widget.icon, color: onFace, size: widget.size * 0.55),
     );
     if (widget.badge != null) {
@@ -212,6 +215,7 @@ class _Pressable extends StatelessWidget {
     required this.radius,
     required this.face,
     required this.outline,
+    required this.padding,
     required this.child,
   });
 
@@ -226,6 +230,9 @@ class _Pressable extends StatelessWidget {
   final double radius;
   final Color face;
   final Color outline;
+
+  /// Space around [child] inside the face.
+  final EdgeInsets padding;
   final Widget child;
 
   @override
@@ -290,10 +297,7 @@ class _Pressable extends StatelessWidget {
                         ),
                       ),
                       Center(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          child: child,
-                        ),
+                        child: Padding(padding: padding, child: child),
                       ),
                     ],
                   ),

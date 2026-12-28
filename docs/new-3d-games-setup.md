@@ -62,10 +62,17 @@ asks for the same address.
 2. GitHub → Actions → *Build Android App Bundle* → pick the app, `play_track` = `none`.
    It signs the release build and opens it on an emulator.
 3. Actions → *Publish bundles to aab-builds* on `main` with the ID of that run.
+   If the build warns *Artifact storage quota has been hit*, the app was built and tested
+   but its bundle was not kept, so there is nothing to download or publish. The owner has
+   to free Actions storage first (old bundles under Actions → a run → Artifacts); GitHub
+   counts the space again after 6 to 12 hours. Then build again.
 4. Upload the first bundle of each app to Play Console by hand (internal testing).
    Texts, icon and pictures for the store page are in `apps/<app>/store/`.
 5. Try the game on a real phone before it goes to production: speed, sound, back button,
    banner height, a rewarded video.
+
+Release builds opened on an emulator so far: Gleam Bay (with test IDs). The other seven
+still need step 2.
 
 ## Never commit
 

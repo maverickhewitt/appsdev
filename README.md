@@ -43,7 +43,7 @@ scripts/                helper scripts (keystore creation)
 | Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | planned — AdMob IDs & privacy policy ready |
 | Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | planned — AdMob IDs & privacy policy ready |
-| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | planned — AdMob IDs & privacy policy ready |
+| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | planned — AdMob IDs & privacy policy ready |
 | Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | planned — AdMob IDs & privacy policy ready |
 | Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | planned — AdMob IDs & privacy policy ready |

@@ -167,7 +167,22 @@ jobs:
           echo "package=$package" >> "$GITHUB_OUTPUT"
           echo "Built $package versionName $version, versionCode $BUILD_NUMBER" >> "$GITHUB_STEP_SUMMARY"
 
+      # The next jobs get the bundle from the cache, not from the artifacts
+      # below: artifact storage has a small quota and uploads fail when full.
+      - name: Prepare files for the next jobs
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/handoff"
+          cp dist/*.aab "$GITHUB_WORKSPACE/handoff/"
+          mapping=build/app/outputs/mapping/release/mapping.txt
+          if [ -f "$mapping" ]; then cp "$mapping" "$GITHUB_WORKSPACE/handoff/"; fi
+
+      - uses: actions/cache/save@v4
+        with:
+          path: handoff
+          key: bundle-${{ github.run_id }}-${{ github.run_attempt }}
+
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: ${{ inputs.app }}-aab-${{ env.BUILD_NUMBER }}
           path: apps/${{ inputs.app }}/dist/*.aab
@@ -176,6 +191,7 @@ jobs:
       # Upload these to Play Console (App bundle explorer → Downloads →
       # "Native debug symbols" / deobfuscation) so crash reports are readable.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: ${{ inputs.app }}-symbols-${{ env.BUILD_NUMBER }}
           path: |
@@ -198,10 +214,12 @@ jobs:
         with:
           sparse-checkout: .github/scripts
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         with:
-          name: ${{ inputs.app }}-aab-${{ env.BUILD_NUMBER }}
-          path: bundle
+          path: handoff
+          key: bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bundle-${{ github.run_id }}-
+          fail-on-cache-miss: true
 
       - name: Prepare emulator
         run: |
@@ -224,10 +242,11 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: .github/scripts/smoke_test.sh "$PACKAGE" bundle/*.aab "$RUNNER_TEMP/smoke"
+          script: .github/scripts/smoke_test.sh "$PACKAGE" handoff/*.aab "$RUNNER_TEMP/smoke"
 
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: ${{ inputs.app }}-smoke-${{ env.BUILD_NUMBER }}
           path: ${{ runner.temp }}/smoke
@@ -243,10 +262,12 @@ jobs:
         with:
           sparse-checkout: .github/scripts
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         with:
-          pattern: ${{ inputs.app }}-*-${{ env.BUILD_NUMBER }}
-          path: dl
+          path: handoff
+          key: bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bundle-${{ github.run_id }}-
+          fail-on-cache-miss: true
 
       - name: Upload draft release to Play Console
         env:
@@ -264,6 +285,6 @@ jobs:
           "$RUNNER_TEMP/play/bin/pip" install --quiet --disable-pip-version-check \
             'google-api-python-client>=2.204.1,<3' 'google-auth>=2.20,<3'
           "$RUNNER_TEMP/play/bin/python" .github/scripts/play_upload.py \
-            "$PACKAGE" "$(find dl -name '*.aab')" "$PLAY_TRACK" \
-            "$VERSION_NAME ($BUILD_NUMBER)" "$(find dl -name mapping.txt)"
+            "$PACKAGE" "$(find handoff -name '*.aab')" "$PLAY_TRACK" \
+            "$VERSION_NAME ($BUILD_NUMBER)" "$(find handoff -name mapping.txt)"
           echo "Uploaded to Play Console: $PLAY_TRACK track, draft (not sent for review)" >> "$GITHUB_STEP_SUMMARY"

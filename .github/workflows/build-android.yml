@@ -53,6 +53,7 @@ on:
           - turnip_hollow
           - splinter_street
           - pawnfall
+          - gleam_bay
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

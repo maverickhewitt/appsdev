@@ -40,8 +40,11 @@ scripts/                helper scripts (keystore creation)
 | Turnip Hollow: Farm Life 3D | `apps/turnip_hollow` | `com.mavdevelopment.turniphollow` | v1.0.0 — new, still on Google TEST ad IDs |
 | Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — new, still on Google TEST ad IDs |
 | Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — new, still on Google TEST ad IDs |
+| Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — new, still on Google TEST ad IDs |
 
 ## Releasing an app (once per app)
+
+The new 3D games are waiting for AdMob IDs: follow [docs/new-3d-games-setup.md](docs/new-3d-games-setup.md).
 
 1. **Signing (once for ALL apps):** every app is signed with one shared
    upload key, stored as 4 repository secrets in GitHub → Settings → Secrets

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>Gleam Bay</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body data-screen="start">
+    <canvas id="scene" aria-label="Gleam Bay game"> </canvas>
+    <div id="glow"></div>
+    <div id="ring"><svg viewBox="-62 -62 124 124"><circle r="46" fill="none" stroke="#15120f" stroke-width="20" /><circle r="46" fill="none" stroke="#3a342d" stroke-width="12" /><circle id="zone" r="46" fill="none" stroke="#7fc46a" stroke-width="12" transform="rotate(-90)" /><circle id="turn" r="46" fill="none" stroke="#f8eedb" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" /></svg></div>
+    <div id="pops" aria-hidden="true"></div>
+    <div id="wallet" class="chip" data-on="start album paid"><i class="coin"></i><span id="coins">0</span></div>
+    <button id="sound" class="icon" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#15120f" /><path class="on" d="M16 9q2 3 0 6M18.6 6.6q4 5.4 0 10.8" /><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg></button>
+    <button id="settings" class="icon" data-on="start" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M18.4 10.3L21.3 10.4L21.3 13.6L18.4 13.7L17.7 15.3L19.7 17.4L17.4 19.7L15.3 17.7L13.7 18.4L13.6 21.3L10.4 21.3L10.3 18.4L8.7 17.7L6.6 19.7L4.3 17.4L6.3 15.3L5.6 13.7L2.7 13.6L2.7 10.4L5.6 10.3L6.3 8.7L4.3 6.6L6.6 4.3L8.7 6.3L10.3 5.6L10.4 2.7L13.6 2.7L13.7 5.6L15.3 6.3L17.4 4.3L19.7 6.6L17.7 8.7z" fill="#15120f" /><circle cx="12" cy="12" r="2.6" fill="#e4dac6" stroke="none" /></svg></button>
+    <button id="pause" class="icon" data-on="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5" /></svg></button>
+    <section id="hud" data-on="play">
+      <div class="chip" id="who"> </div>
+      <div id="bar"><i></i><span class="outlined">0%</span></div>
+      <div id="steps"></div>
+    </section>
+    <div id="rush" data-on="play"><i></i></div>
+    <p id="tip" class="outlined" data-on="play"> </p>
+    <button id="scan" class="icon" data-on="play" aria-label="Show what is left"><svg viewBox="0 0 24 24"><path d="M2 12q10-13 20 0q-10 13-20 0z" /><circle cx="12" cy="12" r="3.2" fill="#15120f" /></svg></button>
+    <button id="pl" class="icon pad" data-on="play" aria-label="Walk left"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7l8 7z" fill="#15120f" /></svg></button>
+    <button id="pd" class="icon pad" data-on="play" aria-label="Lower"><svg viewBox="0 0 24 24"><path d="M5 9l7 8l7-8z" fill="#15120f" /></svg></button>
+    <button id="pu" class="icon pad" data-on="play" aria-label="Higher"><svg viewBox="0 0 24 24"><path d="M5 15l7-8l7 8z" fill="#15120f" /></svg></button>
+    <button id="pr" class="icon pad" data-on="play" aria-label="Walk right"><svg viewBox="0 0 24 24"><path d="M9 5l8 7l-8 7z" fill="#15120f" /></svg></button>
+    <div id="banner" class="outlined" aria-hidden="true"></div>
+    <div id="say" data-on="show"><div><b> </b><span> </span></div></div>
+    <section id="start" data-on="start">
+      <div><h1><span class="outlined">Gleam</span><span class="outlined two">Bay</span></h1><p class="outlined">What is under all that mud?</p></div>
+      <div class="bottom"><button class="chunky" id="go">Open the bay</button><button class="chunky mint" id="to-album">My finds</button></div>
+    </section>
+    <section class="center" data-on="paid">
+      <div class="card">
+        <span id="rank" class="rank"> </span>
+        <h2 id="found"> </h2>
+        <div id="photo"><canvas id="before" width="480" height="320"></canvas><canvas id="after" width="480" height="320"></canvas><i></i><span class="outlined">Before</span><span class="outlined">After</span></div>
+        <table id="bill"></table>
+        <button class="chunky video" id="double" hidden>Double pay</button>
+        <button class="chunky" id="next">Next car</button>
+        <button class="chunky mint" id="to-shop">Better tools</button>
+      </div>
+    </section>
+    <section class="center" data-on="shop"><div class="card"><h2>Better tools</h2><p id="have"> </p><div id="ups"></div><button class="chunky video" id="gift" hidden>Free upgrade</button><button class="chunky" id="shop-next">Next car</button></div></section>
+    <section class="center" data-on="album"><div class="card"><h2>My finds</h2><p id="many"> </p><div id="grid"></div><button class="chunky" id="album-ok">Back</button></div></section>
+    <section class="center" data-on="paused"><div class="card"><h2>Paused</h2><p>The mud can wait.</p><button class="chunky" id="resume">Keep washing</button><button class="chunky mint" id="p-settings">Settings</button></div></section>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

@@ -50,7 +50,7 @@ scripts/                helper scripts (keystore creation)
 | Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |
 | Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | planned — AdMob IDs & privacy policy ready |
 | Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | planned — AdMob IDs & privacy policy ready |
-| Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | planned — AdMob IDs & privacy policy ready |
+| Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | v1.0.0 — AdMob IDs set in ads_config.dart |
 
 ## Releasing an app (once per app)
 

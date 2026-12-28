@@ -46,6 +46,14 @@ on:
           - sweet_squish
           - gulp_town
           - skyfire_drake
+          - otter_ferry
+          - satay_dash
+          - posy_burst
+          - big_beak_dive
+          - turnip_hollow
+          - splinter_street
+          - pawnfall
+          - gleam_bay
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

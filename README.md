@@ -33,8 +33,18 @@ scripts/                helper scripts (keystore creation)
 | Sweet Squish: Dessert Merge | `apps/sweet_squish` | `com.mavdevelopment.sweetsquish` | v1.0.1 — AdMob IDs set in ads_config.dart |
 | Gulp Town: Hungry Hole | `apps/gulp_town` | `com.mavdevelopment.gulptown` | v1.0.1 — AdMob IDs set in ads_config.dart |
 | Skyfire Drake: Dragon Rush | `apps/skyfire_drake` | `com.mavdevelopment.skyfiredrake` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Otter Ferry: Boat Color Jam | `apps/otter_ferry` | `com.mavdevelopment.otterferry` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Satay Dash: Night Market Chef | `apps/satay_dash` | `com.mavdevelopment.sataydash` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Posy Burst: Garden Rush | `apps/posy_burst` | `com.mavdevelopment.posyburst` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Big Beak Dive: Pelican Rush | `apps/big_beak_dive` | `com.mavdevelopment.bigbeakdive` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Turnip Hollow: Farm Life 3D | `apps/turnip_hollow` | `com.mavdevelopment.turniphollow` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — AdMob IDs set in ads_config.dart |
 
 ## Releasing an app (once per app)
+
+The new 3D games are waiting for AdMob IDs: follow [docs/new-3d-games-setup.md](docs/new-3d-games-setup.md).
 
 1. **Signing (once for ALL apps):** every app is signed with one shared
    upload key, stored as 4 repository secrets in GitHub → Settings → Secrets

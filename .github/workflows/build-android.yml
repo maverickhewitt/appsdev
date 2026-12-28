@@ -94,28 +94,26 @@ jobs:
 
       - name: Set up upload keystore
         env:
-          ALL_SECRETS: ${{ toJSON(secrets) }}
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
-          prefix=$(echo "${{ inputs.app }}" | tr '[:lower:]' '[:upper:]')
-          # Per-app secret if set, otherwise the shared UPLOAD_* one.
-          get() { echo "$ALL_SECRETS" | jq -r --arg a "${prefix}_$1" --arg s "UPLOAD_$1" '.[$a] // .[$s] // empty'; }
-          ks=$(get KEYSTORE_BASE64); sp=$(get KEYSTORE_PASSWORD)
-          ka=$(get KEY_ALIAS);       kp=$(get KEY_PASSWORD)
           missing=0
-          for pair in "KEYSTORE_BASE64:$ks" "KEYSTORE_PASSWORD:$sp" "KEY_ALIAS:$ka" "KEY_PASSWORD:$kp"; do
+          for pair in "KEYSTORE_BASE64:$UPLOAD_KEYSTORE_BASE64" "KEYSTORE_PASSWORD:$UPLOAD_KEYSTORE_PASSWORD" "KEY_ALIAS:$UPLOAD_KEY_ALIAS" "KEY_PASSWORD:$UPLOAD_KEY_PASSWORD"; do
             if [ -z "${pair#*:}" ]; then echo "::error::Missing secret UPLOAD_${pair%%:*}"; missing=1; fi
           done
           if [ "$missing" = 1 ]; then
             echo "::error::Add the secrets above (see README: Signing), then run again."
             exit 1
           fi
-          echo "$ks" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
           # Read by android/app/build.gradle.kts; git-ignored.
           {
             echo "storeFile=$RUNNER_TEMP/upload.jks"
-            echo "storePassword=$sp"
-            echo "keyAlias=$ka"
-            echo "keyPassword=$kp"
+            echo "storePassword=$UPLOAD_KEYSTORE_PASSWORD"
+            echo "keyAlias=$UPLOAD_KEY_ALIAS"
+            echo "keyPassword=$UPLOAD_KEY_PASSWORD"
           } > android/key.properties
 
       - uses: actions/setup-java@v5

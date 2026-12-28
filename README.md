@@ -41,10 +41,20 @@ scripts/                helper scripts (keystore creation)
 | Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | planned — AdMob IDs & privacy policy ready |
+| Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | planned — AdMob IDs & privacy policy ready |
+| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | planned — AdMob IDs & privacy policy ready |
+| Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | planned — AdMob IDs & privacy policy ready |
+| Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | planned — AdMob IDs & privacy policy ready |
+| Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | planned — AdMob IDs & privacy policy ready |
+| Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |
+| Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | planned — AdMob IDs & privacy policy ready |
+| Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | planned — AdMob IDs & privacy policy ready |
+| Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | planned — AdMob IDs & privacy policy ready |
 
 ## Releasing an app (once per app)
 
-The new 3D games are waiting for AdMob IDs: follow [docs/new-3d-games-setup.md](docs/new-3d-games-setup.md).
+The next 10 2D Flutter apps already have real AdMob IDs and live privacy policies pre-seeded: follow [docs/next-10-2d-apps.md](docs/next-10-2d-apps.md).
 
 1. **Signing (once for ALL apps):** every app is signed with one shared
    upload key, stored as 4 repository secrets in GitHub → Settings → Secrets

@@ -54,6 +54,16 @@ on:
           - splinter_street
           - pawnfall
           - gleam_bay
+          - flask_pour
+          - sum_grid
+          - ten_pop
+          - crown_grid
+          - nono_bloom
+          - word_hive
+          - crate_slide
+          - bubble_bop
+          - brick_zap
+          - spin_dare
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

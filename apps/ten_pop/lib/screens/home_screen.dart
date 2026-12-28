@@ -7,7 +7,6 @@ import '../services/progress.dart';
 import '../theme.dart';
 import '../widgets/help_dialog.dart';
 import '../widgets/tile_painter.dart';
-import '../widgets/tool_button.dart';
 import '../widgets/week_strip.dart';
 import 'game_screen.dart';
 import 'settings_screen.dart';
@@ -82,14 +81,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.question_mark_rounded,
                       size: 46,
                       tooltip: 'How to play',
                       onPressed: () => showHelp(context),
                     ),
                     const SizedBox(width: 8),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.settings_rounded,
                       size: 46,
                       tooltip: 'Settings',

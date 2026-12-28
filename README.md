@@ -41,7 +41,7 @@ scripts/                helper scripts (keystore creation)
 | Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | planned — AdMob IDs & privacy policy ready |
+| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | v1.0.0 — AdMob IDs set in ads_config.dart |

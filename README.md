@@ -46,7 +46,7 @@ scripts/                helper scripts (keystore creation)
 | Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | planned — AdMob IDs & privacy policy ready |
+| Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |
 | Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | planned — AdMob IDs & privacy policy ready |
 | Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | v1.0.0 — AdMob IDs set in ads_config.dart |

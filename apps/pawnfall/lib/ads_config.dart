@@ -1,13 +1,13 @@
 import 'package:mav_ads/mav_ads.dart';
 
-// Google TEST IDs. Replace all five with the owner's real AdMob IDs before release.
+// The owner's real AdMob IDs. Debug builds use test ads.
 // Gradle reads this declaration for the manifest. Keep it on one line.
-const admobAppId = 'ca-app-pub-3940256099942544~3347511713';
+const admobAppId = 'ca-app-pub-6915194961936975~7054344840';
 const releaseAdUnits = AdUnitIds(
-  banner: 'ca-app-pub-3940256099942544/6300978111',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917',
-  appOpen: 'ca-app-pub-3940256099942544/9257395921',
+  banner: 'ca-app-pub-6915194961936975/5358119791',
+  interstitial: 'ca-app-pub-6915194961936975/8156719704',
+  rewarded: 'ca-app-pub-6915194961936975/5166548105',
+  appOpen: 'ca-app-pub-6915194961936975/1035731406',
 );
 
 /// Interstitials only between two matches, after the result card: at most every

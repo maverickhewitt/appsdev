@@ -7,7 +7,8 @@ apps/<app_name>/        one Flutter app per folder (package com.mavdevelopment.<
   lib/ads_config.dart   that app's AdMob ad unit IDs + URLs
   store/                Play listing text, icon, feature graphic, privacy policy
 packages/mav_ads/       shared AdMob + GDPR consent (UMP) code used by every app
-scripts/                helper scripts (keystore creation)
+packages/mav_store_kit/ dev-only: draws store pictures and icons from the real app
+scripts/                helper scripts (keystore creation, sound effects)
 .github/scripts/        emulator crash test + Play Console upload used by CI
 .github/workflows/      CI: "Check" on every push, "Build Android App Bundle" on demand
 ```
@@ -47,7 +48,7 @@ scripts/                helper scripts (keystore creation)
 | Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |
+| Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | v1.0.0 — AdMob IDs set in ads_config.dart |

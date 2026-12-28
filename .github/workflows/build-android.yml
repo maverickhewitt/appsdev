@@ -53,7 +53,6 @@ on:
           - turnip_hollow
           - splinter_street
           - pawnfall
-          - rubble_row
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

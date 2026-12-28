@@ -40,7 +40,6 @@ scripts/                helper scripts (keystore creation)
 | Turnip Hollow: Farm Life 3D | `apps/turnip_hollow` | `com.mavdevelopment.turniphollow` | v1.0.0 — new, still on Google TEST ad IDs |
 | Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — new, still on Google TEST ad IDs |
 | Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — new, still on Google TEST ad IDs |
-| Rubble Row: POV Demolition | `apps/rubble_row` | `com.mavdevelopment.rubblerow` | v1.0.0 — new, still on Google TEST ad IDs |
 
 ## Releasing an app (once per app)
 

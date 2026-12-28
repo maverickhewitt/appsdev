@@ -41,20 +41,21 @@ Which games still have test IDs:
 grep -l 3940256099942544 apps/*/lib/ads_config.dart
 ```
 
-## 2. Privacy pages
+## 2. Privacy pages: done
 
-Copy each `apps/<app>/store/privacy-policy.html` to the root of the `MavDevelopment`
-repository under this name. `ads_config.dart` already links to it, and Play Console
-asks for the same address.
+All eight pages are live (added to the `MavDevelopment` repository on 2026-12-28).
+`ads_config.dart` already links to them, and Play Console asks for the same address:
 
-- `otterferry-privacypolicy.html`
-- `sataydash-privacypolicy.html`
-- `posyburst-privacypolicy.html`
-- `bigbeakdive-privacypolicy.html`
-- `turniphollow-privacypolicy.html`
-- `splinterstreet-privacypolicy.html`
-- `pawnfall-privacypolicy.html`
-- `gleambay-privacypolicy.html`
+- https://maverickhewitt.github.io/MavDevelopment/otterferry-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/sataydash-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/posyburst-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/bigbeakdive-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/turniphollow-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/splinterstreet-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/pawnfall-privacypolicy.html
+- https://maverickhewitt.github.io/MavDevelopment/gleambay-privacypolicy.html
+
+If a `store/privacy-policy.html` changes, copy it there again.
 
 ## 3. Check, build, upload
 

@@ -48,7 +48,7 @@ scripts/                helper scripts (keystore creation)
 | Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |
-| Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | planned — AdMob IDs & privacy policy ready |
+| Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | v1.0.0 — AdMob IDs set in ads_config.dart |
 

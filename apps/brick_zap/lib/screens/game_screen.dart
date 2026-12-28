@@ -13,7 +13,6 @@ import '../theme.dart';
 import '../widgets/board_controller.dart';
 import '../widgets/help_dialog.dart';
 import '../widgets/piece_icons.dart';
-import '../widgets/tool_button.dart';
 import '../widgets/zap_board.dart';
 
 /// One run: endless classic mode, or stage number [stage].
@@ -502,9 +501,10 @@ class GameScreenState extends State<GameScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
                 child: Row(
                   children: [
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.pause_rounded,
                       tooltip: 'Pause',
+                      size: 44,
                       color: Neon.iris,
                       onPressed: _pause,
                     ),
@@ -528,9 +528,10 @@ class GameScreenState extends State<GameScreen> {
                         ),
                       ),
                     ),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.question_mark_rounded,
                       tooltip: 'How to play',
+                      size: 44,
                       color: Neon.iris,
                       onPressed: _help,
                     ),

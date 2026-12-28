@@ -8,7 +8,6 @@ import '../game/picture.dart';
 import '../services/progress.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
-import '../widgets/tool_button.dart';
 import 'game_screen.dart';
 
 const _months = [
@@ -93,9 +92,10 @@ class _GalleryScreenState extends State<GalleryScreen> {
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               child: Row(
                 children: [
-                  ToolButton(
+                  ChunkyIconButton(
                     icon: Icons.arrow_back_rounded,
                     tooltip: 'Back',
+                    size: 44,
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                   const SizedBox(width: 12),
@@ -295,7 +295,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
             children: [
               Row(
                 children: [
-                  ToolButton(
+                  ChunkyIconButton(
                     icon: Icons.chevron_left_rounded,
                     tooltip: 'Month before',
                     size: 40,
@@ -316,7 +316,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                       ),
                     ),
                   ),
-                  ToolButton(
+                  ChunkyIconButton(
                     icon: Icons.chevron_right_rounded,
                     tooltip: 'Month after',
                     size: 40,

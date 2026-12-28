@@ -2,7 +2,6 @@ import 'package:mav_ui/mav_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
-import 'tool_button.dart';
 
 /// Back button, title and an optional chip.
 class ScreenHeader extends StatelessWidget {
@@ -15,7 +14,7 @@ class ScreenHeader extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
     child: Row(
       children: [
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Back',
           color: Neon.iris,

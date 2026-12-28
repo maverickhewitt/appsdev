@@ -201,53 +201,6 @@ class JarPainter extends CustomPainter {
   bool shouldRepaint(JarPainter old) => old.fill != fill;
 }
 
-/// A [ChunkyIconButton] of any size. The kit's own padding pushes the icon off
-/// center below about 62 px, so it is laid out big and scaled down.
-class ToolButton extends StatelessWidget {
-  const ToolButton({
-    super.key,
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-    this.color,
-    this.badge,
-    this.size = 46,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onPressed;
-  final Color? color;
-  final Widget? badge;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: size,
-    height: size * 69 / 64,
-    child: FittedBox(
-      child: ChunkyIconButton(
-        icon: icon,
-        size: 64,
-        color: color,
-        tooltip: tooltip,
-        // Larger than the kit's badge text, as everything is scaled down.
-        badge: badge == null
-            ? null
-            : DefaultTextStyle.merge(
-                style: const TextStyle(fontSize: 19),
-                child: IconTheme.merge(
-                  data: const IconThemeData(size: 22),
-                  child: badge!,
-                ),
-              ),
-        badgeColor: cream,
-        onPressed: onPressed,
-      ),
-    ),
-  );
-}
-
 /// Coins the player owns.
 class CoinChip extends StatelessWidget {
   const CoinChip(this.coins, {super.key});

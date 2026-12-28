@@ -9,7 +9,6 @@ import '../theme.dart';
 import '../widgets/art.dart';
 import '../widgets/board.dart';
 import '../widgets/help.dart';
-import '../widgets/tool_button.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key, required this.puzzle});
@@ -332,9 +331,10 @@ class GameScreenState extends State<GameScreen>
     padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
     child: Row(
       children: [
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Back',
+          size: 44,
           onPressed: _leave,
         ),
         const SizedBox(width: 8),
@@ -376,9 +376,10 @@ class GameScreenState extends State<GameScreen>
           ),
         ),
         const SizedBox(width: 8),
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.question_mark_rounded,
           tooltip: 'How to play',
+          size: 44,
           color: GameColors.sky,
           onPressed: _won ? null : _help,
         ),
@@ -401,7 +402,7 @@ class GameScreenState extends State<GameScreen>
               const SizedBox(width: 8),
               Expanded(child: _modeButton('CROSS', Icons.close_rounded, true)),
               const SizedBox(width: 14),
-              ToolButton(
+              ChunkyIconButton(
                 icon: Icons.lightbulb_rounded,
                 tooltip: 'Reveal a square',
                 size: 54,
@@ -409,6 +410,7 @@ class GameScreenState extends State<GameScreen>
                 badge: hints > 0
                     ? Text('$hints')
                     : const Icon(Icons.ondemand_video_rounded),
+                badgeColor: Colors.white,
                 onPressed: _hintPressed,
               ),
             ],

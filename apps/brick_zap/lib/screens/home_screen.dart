@@ -7,7 +7,6 @@ import '../services/progress.dart';
 import '../theme.dart';
 import '../widgets/help_dialog.dart';
 import '../widgets/piece_icons.dart';
-import '../widgets/tool_button.dart';
 import 'game_screen.dart';
 import 'settings_screen.dart';
 import 'skins_screen.dart';
@@ -55,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.question_mark_rounded,
                       tooltip: 'How to play',
                       color: Neon.iris,
@@ -63,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () => showHelp(context),
                     ),
                     const SizedBox(width: 10),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.settings_rounded,
                       tooltip: 'Settings',
                       color: Neon.iris,

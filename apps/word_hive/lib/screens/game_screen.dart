@@ -537,9 +537,10 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
     child: Row(
       children: [
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Back',
+          size: 46,
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         const SizedBox(width: 8),
@@ -555,9 +556,10 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         const SizedBox(width: 8),
         Flexible(child: CoinChip(_p.coins)),
         const SizedBox(width: 8),
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.question_mark_rounded,
           tooltip: 'How to play',
+          size: 46,
           onPressed: _busy ? null : () => _dialog(() => showHelp(context)),
         ),
       ],
@@ -617,12 +619,14 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       _jar(),
-                      ToolButton(
+                      ChunkyIconButton(
                         key: _letterKey,
                         icon: Icons.lightbulb_rounded,
                         tooltip: 'Open a random letter',
+                        size: 46,
                         color: GameColors.sun,
                         badge: _price(letterCost),
+                        badgeColor: cream,
                         onPressed: _busy ? null : _letterHint,
                       ),
                     ],
@@ -645,29 +649,35 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-                SizedBox(
+                Container(
                   width: sideWidth,
+                  // Keeps the price badges clear of the screen edge.
+                  padding: const EdgeInsets.only(right: 6),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      ToolButton(
+                      ChunkyIconButton(
                         key: _pickKey,
                         icon: _picking
                             ? Icons.close_rounded
                             : Icons.ads_click_rounded,
                         tooltip: 'Open a square you pick',
+                        size: 46,
                         color: GameColors.mint,
                         badge: _game.freePicks > 0
                             ? Text('${_game.freePicks}')
                             : _price(pickCost),
+                        badgeColor: cream,
                         onPressed: _busy ? null : _onPickButton,
                       ),
-                      ToolButton(
+                      ChunkyIconButton(
                         key: _rocketKey,
                         icon: Icons.rocket_launch_rounded,
                         tooltip: 'Open $rocketLetters letters',
+                        size: 46,
                         color: GameColors.coral,
                         badge: _price(rocketCost),
+                        badgeColor: cream,
                         onPressed: _busy ? null : _onRocketButton,
                       ),
                     ],

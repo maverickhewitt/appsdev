@@ -1,0 +1,21 @@
+name: mav_store_kit
+description: "Dev-only: renders Play Store pictures and launcher icons from an app's real widgets."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  image: ^4.5.4
+  material_ui: ^1.13.0
+  mav_ui:
+    path: ../mav_ui
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

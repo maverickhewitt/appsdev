@@ -41,10 +41,10 @@ scripts/                helper scripts (keystore creation)
 | Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | planned — AdMob IDs & privacy policy ready |
-| Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | planned — AdMob IDs & privacy policy ready |
-| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | planned — AdMob IDs & privacy policy ready |
-| Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | planned — AdMob IDs & privacy policy ready |
+| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | planned — AdMob IDs & privacy policy ready |
 | Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | planned — AdMob IDs & privacy policy ready |
 | Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |

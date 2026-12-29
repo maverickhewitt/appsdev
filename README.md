@@ -7,7 +7,8 @@ apps/<app_name>/        one Flutter app per folder (package com.mavdevelopment.<
   lib/ads_config.dart   that app's AdMob ad unit IDs + URLs
   store/                Play listing text, icon, feature graphic, privacy policy
 packages/mav_ads/       shared AdMob + GDPR consent (UMP) code used by every app
-scripts/                helper scripts (keystore creation)
+packages/mav_store_kit/ dev-only: draws store pictures and icons from the real app
+scripts/                helper scripts (keystore creation, sound effects, music)
 .github/scripts/        emulator crash test + Play Console upload used by CI
 .github/workflows/      CI: "Check" on every push, "Build Android App Bundle" on demand
 ```
@@ -41,16 +42,16 @@ scripts/                helper scripts (keystore creation)
 | Splinter Street: POV Carpenter | `apps/splinter_street` | `com.mavdevelopment.splinterstreet` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Pawnfall: POV Human Chess | `apps/pawnfall` | `com.mavdevelopment.pawnfall` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Gleam Bay: POV Car Wash | `apps/gleam_bay` | `com.mavdevelopment.gleambay` | v1.0.0 — AdMob IDs set in ads_config.dart |
-| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | planned — AdMob IDs & privacy policy ready |
-| Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | planned — AdMob IDs & privacy policy ready |
-| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | planned — AdMob IDs & privacy policy ready |
-| Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | planned — AdMob IDs & privacy policy ready |
-| Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | planned — AdMob IDs & privacy policy ready |
-| Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | planned — AdMob IDs & privacy policy ready |
-| Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | planned — AdMob IDs & privacy policy ready |
-| Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | planned — AdMob IDs & privacy policy ready |
-| Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | planned — AdMob IDs & privacy policy ready |
-| Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | planned — AdMob IDs & privacy policy ready |
+| Flask Pour: Water Sort Puzzle | `apps/flask_pour` | `com.mavdevelopment.flaskpour` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Sum Grid: Crossmath Puzzle | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Ten Pop: Number Match Puzzle | `apps/ten_pop` | `com.mavdevelopment.tenpop` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Crown Grid: Queens Logic | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Nono Bloom: Nonogram Picross | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Word Hive: Word Connect Wheel | `apps/word_hive` | `com.mavdevelopment.wordhive` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Crate Slide: Unblock Puzzle | `apps/crate_slide` | `com.mavdevelopment.crateslide` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | v1.0.0 — AdMob IDs set in ads_config.dart |
 
 ## Releasing an app (once per app)
 

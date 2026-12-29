@@ -11,7 +11,6 @@ import '../theme.dart';
 import '../widgets/board_view.dart';
 import '../widgets/confetti.dart';
 import '../widgets/help_dialog.dart';
-import '../widgets/tool_button.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key, required this.mode});
@@ -490,7 +489,7 @@ class GameScreenState extends State<GameScreen> {
     padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
     child: Row(
       children: [
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.arrow_back_rounded,
           size: 44,
           tooltip: 'Back',
@@ -552,7 +551,7 @@ class GameScreenState extends State<GameScreen> {
           ),
         ),
         const SizedBox(width: 6),
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.question_mark_rounded,
           size: 44,
           tooltip: 'How to play',
@@ -561,7 +560,7 @@ class GameScreenState extends State<GameScreen> {
           },
         ),
         const SizedBox(width: 6),
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.replay_rounded,
           size: 44,
           tooltip: 'Start over',
@@ -606,7 +605,7 @@ class GameScreenState extends State<GameScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          ToolButton(
+          ChunkyIconButton(
             icon: Icons.undo_rounded,
             color: GameColors.sky,
             size: 54,
@@ -614,12 +613,13 @@ class GameScreenState extends State<GameScreen> {
             onPressed: _game.canUndo ? _undo : null,
           ),
           const SizedBox(width: 12),
-          ToolButton(
+          ChunkyIconButton(
             icon: Icons.lightbulb_rounded,
             color: GameColors.sun,
             size: 54,
             tooltip: 'Hint',
             badge: hints > 0 ? Text('$hints') : video,
+            badgeColor: Colors.white,
             onPressed: _showHint,
           ),
           const SizedBox(width: 18),

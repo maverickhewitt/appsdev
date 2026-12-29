@@ -49,15 +49,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.question_mark_rounded,
                       tooltip: 'How to play',
+                      size: 46,
                       onPressed: () => showHelp(context),
                     ),
                     const SizedBox(width: 8),
-                    ToolButton(
+                    ChunkyIconButton(
                       icon: Icons.settings_rounded,
                       tooltip: 'Settings',
+                      size: 46,
                       onPressed: () => _open(const SettingsScreen()),
                     ),
                   ],

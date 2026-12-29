@@ -7,7 +7,6 @@ import '../services/progress.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
 import '../widgets/help.dart';
-import '../widgets/tool_button.dart';
 import 'gallery_screen.dart';
 import 'game_screen.dart';
 import 'settings_screen.dart';
@@ -190,16 +189,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             ),
           ),
-          ToolButton(
+          ChunkyIconButton(
             icon: Icons.question_mark_rounded,
             tooltip: 'How to play',
+            size: 44,
             color: GameColors.sky,
             onPressed: () => showHelp(context),
           ),
           const SizedBox(width: 8),
-          ToolButton(
+          ChunkyIconButton(
             icon: Icons.settings_rounded,
             tooltip: 'Settings',
+            size: 44,
             onPressed: () => _open(const SettingsScreen()),
           ),
         ],

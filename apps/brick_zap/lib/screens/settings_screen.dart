@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../ads_config.dart';
 import '../services/music.dart';
 import '../services/progress.dart';
-import '../widgets/tool_button.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -45,7 +44,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               Row(
                 children: [
-                  ToolButton(
+                  ChunkyIconButton(
                     icon: Icons.arrow_back_rounded,
                     tooltip: 'Back',
                     size: 50,

@@ -275,9 +275,10 @@ class _Header extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
     child: Row(
       children: [
-        ToolButton(
+        ChunkyIconButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Back',
+          size: 46,
           onPressed: () => Navigator.of(context).pop(),
         ),
         const SizedBox(width: 12),

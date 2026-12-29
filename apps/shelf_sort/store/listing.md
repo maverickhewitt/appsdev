@@ -6,13 +6,13 @@
 Match 3 colorful 3D supermarket goods on crowded shelves before time runs out!
 
 **Full description:**
-The supermarket shelves are overflowing! Drag colorful 3D snacks, milk cartons, soda cans, cupcakes, ramen cups, plushies and jam jars into matching triplets to clear the shelves with crisp pop physics and reveal hidden back-row layers.
+The supermarket shelves are overflowing! Drag colorful 3D snacks, milk cartons, soda cans, cupcakes, ducks, plushies and jam jars into matching triplets to clear the shelves with crisp pop physics and reveal hidden back-row layers.
 
-★ Tactile 3D goods sorting — match 3 identical items on any shelf slot
+★ Tactile 3D goods sorting — match 3 identical items on one shelf
 ★ Multi-layer shelves with hidden back rows that slide forward as you clear
 ★ Chain quick matches to ignite Fever Combo multipliers
-★ 300+ escalating levels across Supermarket, Bakery, Toy Shop and Night Market aisles
-★ Helpful boosters: Shuffle Shelf, Magnet Match and Freeze Timer
+★ 300+ escalating levels across Supermarket, Bakery, Toy Corner and Night Market aisles
+★ Helpful boosters: Shuffle, Magnet and Freeze
 ★ Relaxing ASMR pops, crisp 3D shading and plays 100% offline
 
 How many shelves can you tidy and clear?

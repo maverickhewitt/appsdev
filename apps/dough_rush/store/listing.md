@@ -12,7 +12,7 @@ The oven is blazing and the line is out the door! Run your own bustling 3D pizza
 ★ Serve both the indoor dining counter and a busy drive-thru window
 ★ Unlock new ovens, extra seating tables, speed upgrades and helper staff
 ★ Expand across 3 lively 3D pizzerias: Corner Slice, Beach Boardwalk and Rooftop Oven
-★ Trigger Cash Rush boosts and tip streaks for massive earnings
+★ Serve guests quickly for tip streaks, and boost the shop with 2× cash
 ★ Crisp 3D visuals, cheerful sound effects and plays 100% offline
 
 Can you build the busiest 3D pizza shop in town?
@@ -20,7 +20,7 @@ Can you build the busiest 3D pizza shop in town?
 **Category:** Games – Simulation  ·  **Tags:** Simulation, Casual, Restaurant & cooking, Time management, Tycoon
 
 **Graphics:** `icon-512.png`, `feature-graphic-1024x500.png`, `screenshot-1.png`
-to `screenshot-4.png` (1080×1920: bustling pizzeria, carrying pizza stack, drive-thru rush, upgraded shop).
+to `screenshot-4.png` (1080×1920: carrying a pizza stack, full tables at the beach, drive-thru, rooftop shop).
 
 **Content rating:** no violence, no user content, contains ads → "Everyone".
 **Data safety:** Device or other IDs (advertising ID) collected by AdMob for

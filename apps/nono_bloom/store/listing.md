@@ -1,6 +1,6 @@
 # Nono Bloom — Play Store listing draft
 
-**App name (30 chars max):** Nono Bloom: Nonogram Picross
+**App name (30 chars max):** Nono Bloom: Nonogram Puzzle
 
 **Short description (80 chars max):**
 Solve number clues, fill the grid and watch pixel art bloom in full color!

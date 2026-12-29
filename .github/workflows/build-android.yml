@@ -64,6 +64,11 @@ on:
           - bubble_bop
           - brick_zap
           - spin_dare
+          - dough_rush
+          - shelf_sort
+          - gate_swarm
+          - helix_drop
+          - blade_flip
       build_number:
         description: versionCode override (leave empty to use the run number)
         required: false

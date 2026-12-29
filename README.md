@@ -52,10 +52,15 @@ scripts/                helper scripts (keystore creation, sound effects, music)
 | Bubble Bop: Bubble Shooter | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Brick Zap: Bricks Ball Breaker | `apps/brick_zap` | `com.mavdevelopment.brickzap` | v1.0.0 — AdMob IDs set in ads_config.dart |
 | Spin Dare: Spin Wheel & Truth | `apps/spin_dare` | `com.mavdevelopment.spindare` | v1.0.0 — AdMob IDs set in ads_config.dart |
+| Dough Rush: Pizza Shop 3D | `apps/dough_rush` | `com.mavdevelopment.doughrush` | planned — AdMob IDs, listing & privacy policy ready |
+| Shelf Sort: Goods Match 3D | `apps/shelf_sort` | `com.mavdevelopment.shelfsort` | planned — AdMob IDs, listing & privacy policy ready |
+| Gate Swarm: Crowd Clash 3D | `apps/gate_swarm` | `com.mavdevelopment.gateswarm` | planned — AdMob IDs, listing & privacy policy ready |
+| Helix Drop: Stack Smash 3D | `apps/helix_drop` | `com.mavdevelopment.helixdrop` | planned — AdMob IDs, listing & privacy policy ready |
+| Blade Flip: Slice ASMR 3D | `apps/blade_flip` | `com.mavdevelopment.bladeflip` | planned — AdMob IDs, listing & privacy policy ready |
 
 ## Releasing an app (once per app)
 
-The next 10 2D Flutter apps already have real AdMob IDs and live privacy policies pre-seeded: follow [docs/next-10-2d-apps.md](docs/next-10-2d-apps.md).
+The final 5 3D games of 2026 already have real AdMob IDs, Play Store descriptions, and live privacy policies pre-seeded: follow [docs/final-5-3d-games.md](docs/final-5-3d-games.md).
 
 1. **Signing (once for ALL apps):** every app is signed with one shared
    upload key, stored as 4 repository secrets in GitHub → Settings → Secrets

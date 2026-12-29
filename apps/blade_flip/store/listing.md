@@ -9,9 +9,9 @@ Tap to flip your 3D blade through the air and slice fruits, wood & ×10 targets!
 Tap to launch a gleaming 3D blade spinning through the air and slice cleanly through everything in your path! Split juicy melons, wooden blocks, ice cubes, candy bars and towering bonus objects right down the middle with satisfying 3D split physics, then stick the landing on the ×10 multiplier tower!
 
 ★ Crisp one-tap 3D blade-flipping physics anyone can master
-★ Satisfying split-in-half slicing on fruits, planks, ice, pencils and stacks
+★ Satisfying split-in-half slicing on fruits, logs, ice, pencils and cakes
 ★ Chain mid-air combo slices and hit the slow-motion finish tower (×2 to ×10)
-★ Watch out for hazards — keep the sharp edge slicing forward!
+★ Mind the gaps and red mats — keep the sharp edge forward!
 ★ Collect 12 stylish 3D blades: Chef Cleaver, Crystal Edge, Pixel Blade and more
 ★ Quick levels, relaxing ASMR slicing sounds and plays 100% offline
 

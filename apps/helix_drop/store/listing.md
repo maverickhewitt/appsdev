@@ -10,17 +10,17 @@ One finger is all it takes! Hold the screen to slam your glowing ball straight t
 
 ★ Instant one-finger hold-to-smash 3D physics gameplay
 ★ Charge Fireball Mode to shatter even dark obstacle plates effortlessly
-★ Endless procedural 3D towers with shifting speeds and clever gaps
+★ Endless procedural 3D towers with shifting speeds and five color worlds
 ★ Crisp shattering effects, combo streaks and punchy audio feedback
 ★ Unlock 12 vibrant ball styles and glowing trails with in-game gems
-★ Zero lag, instant restarts and plays 100% offline anywhere
+★ Instant restarts and plays 100% offline anywhere
 
 How many 3D towers can you smash in a row?
 
 **Category:** Games – Arcade  ·  **Tags:** Arcade, Action, Casual, Hyper-casual, Physics-based
 
 **Graphics:** `icon-512.png`, `feature-graphic-1024x500.png`, `screenshot-1.png`
-to `screenshot-4.png` (1080×1920: tower smash shards, Fireball Mode, neon tower, ball skins).
+to `screenshot-4.png` (1080×1920: tower smash shards, Fireball Mode, a new color world, ball styles).
 
 **Content rating:** no violence, no user content, contains ads → "Everyone".
 **Data safety:** Device or other IDs (advertising ID) collected by AdMob for

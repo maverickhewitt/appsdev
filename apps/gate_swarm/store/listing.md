@@ -6,11 +6,11 @@
 Fire bouncy runners through ×2 and ×3 gates to overwhelm rival squads in 3D!
 
 **Full description:**
-Slide your 3D cannon left and right, hold to fire, and send waves of bouncy colorful runners through spinning ×2, ×3 and +25 multiplier gates! Watch a handful of runners explode into a massive stampede that smashes through obstacles and topples the rival tower at the finish.
+Slide your 3D cannon left and right, hold to fire, and send waves of bouncy colorful runners through moving ×2, ×3 and +25 gates! Watch a handful of runners explode into a massive stampede that pushes back the rival squad and topples the rival tower at the finish.
 
 ★ Smooth one-finger hold-and-slide cannon controls
-★ Moving multiplier gates, rotating barriers and split-lane strategies
-★ Charge your Mega-Champion meter to launch a giant unstoppable hero
+★ Moving multiplier gates, spinning bumpers and split-lane choices
+★ Charge the Champion bar, then let go to launch a giant golden hero
 ★ Upgrade cannon fire rate, squad strength and champion power with coins
 ★ Unlock colorful squad themes and cannon styles across endless 3D arenas
 ★ Quick, high-energy stages and plays 100% offline
@@ -20,7 +20,7 @@ How big can your crowd grow before the final clash?
 **Category:** Games – Arcade  ·  **Tags:** Arcade, Action, Casual, Hyper-casual, Runner
 
 **Graphics:** `icon-512.png`, `feature-graphic-1024x500.png`, `screenshot-1.png`
-to `screenshot-4.png` (1080×1920: firing into multiplier gate, huge crowd swarm, Mega-Champion, tower clash).
+to `screenshot-4.png` (1080×1920: firing into multiplier gates, huge crowd, giant Champion, tower clash).
 
 **Content rating:** mild cartoon/toy-style crowd bumping (no blood, no weapons, bouncy colored figures disappear on contact), no user content, contains ads → "Everyone".
 **Data safety:** Device or other IDs (advertising ID) collected by AdMob for

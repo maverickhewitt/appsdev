@@ -20,7 +20,7 @@ timer and no internet needed.
 ★ Everyday words, with every crossword checked to be solvable
 ★ Saves as you play, so you can stop in the middle of a level
 ★ Replay any level you have finished
-★ Sound and vibration can be switched off
+★ Calm background music; music, sound and vibration can each be switched off
 
 Easy to start, hard to put down. How many words can you find?
 

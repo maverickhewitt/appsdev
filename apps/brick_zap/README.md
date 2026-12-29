@@ -16,3 +16,6 @@ ball skins for gems. Flutter only, offline, ads through `packages/mav_ads`.
 Regenerate stages after any physics change: `dart run tool/make_stages.dart`
 (about a minute). `dart run tool/classic_stats.dart` shows how long classic runs last.
 Store pictures and launcher icons: `flutter test tool/store_test.dart`.
+
+Music: `lib/services/music.dart` plays `assets/music/theme.ogg`, composed by
+`python3 scripts/make_music.py brick_zap` (run from the repo root).

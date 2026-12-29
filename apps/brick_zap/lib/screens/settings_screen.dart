@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../ads_config.dart';
+import '../services/music.dart';
 import '../services/progress.dart';
 import '../widgets/tool_button.dart';
 
@@ -73,6 +74,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         p.sound,
                         (v) => p.sound = v,
                       ),
+                      _toggle('Music', Icons.music_note_rounded, p.music, (v) {
+                        p.music = v;
+                        Music.instance?.refresh();
+                      }),
                       _toggle(
                         'Vibration',
                         Icons.vibration_rounded,

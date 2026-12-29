@@ -15,3 +15,6 @@ minutes). Bots play each candidate to set its shot budget, and `flutter test`
 replays the shipped levels to prove that each can be won with three stars.
 
 Store pictures and launcher icons: `flutter test tool/store_test.dart`.
+
+Music: `lib/services/music.dart` plays `assets/music/theme.ogg`, composed by
+`python3 scripts/make_music.py bubble_bop` (run from the repo root).

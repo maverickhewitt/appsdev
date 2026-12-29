@@ -17,3 +17,6 @@ so avoid this after release): `dart run tool/make_levels.dart`
 Draw the store pictures and launcher icons again:
 `flutter test tool/store_test.dart` (with `--dart-define=PREVIEW=true` it also
 writes `store/screenshot-5.png` to `-9.png` of other screens; delete those).
+
+Music: `lib/services/music.dart` plays `assets/music/theme.ogg`, composed by
+`python3 scripts/make_music.py flask_pour` (run from the repo root).

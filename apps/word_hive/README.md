@@ -15,3 +15,6 @@ New levels, after editing `tool/words/` (saves of changed levels start over):
 Store pictures and icons: `flutter test tool/store_test.dart`
 
 Word list license: `assets/licenses/word_lists.txt` (keep it in the bundle).
+
+Music: `lib/services/music.dart` plays `assets/music/theme.ogg`, composed by
+`python3 scripts/make_music.py word_hive` (run from the repo root).

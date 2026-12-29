@@ -18,6 +18,7 @@ class Progress {
   final SharedPreferences _prefs;
 
   static const _kSound = 'sound';
+  static const _kMusic = 'music';
   static const _kVibration = 'vibration';
   static const _kFast = 'fast';
   static const _kHelp = 'helpSeen';
@@ -37,6 +38,9 @@ class Progress {
 
   bool get sound => _read<bool>(_kSound) ?? true;
   set sound(bool v) => _prefs.setBool(_kSound, v);
+
+  bool get music => _read<bool>(_kMusic) ?? true;
+  set music(bool v) => _prefs.setBool(_kMusic, v);
 
   bool get vibration => _read<bool>(_kVibration) ?? true;
   set vibration(bool v) => _prefs.setBool(_kVibration, v);

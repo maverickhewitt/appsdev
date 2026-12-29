@@ -20,6 +20,7 @@ one color. Cut the right ones loose and everything below comes tumbling down!
 ★ Up to 3 stars per level and a best score to beat
 ★ A shape on every bubble, so you never have to rely on color alone
 ★ Stops anywhere: your game is saved after every shot
+★ Bouncy background music, with its own off switch
 
 Works offline. No lives and no waiting: try a level again as often as you like.
 Extra shots and more power bubbles come from optional videos.

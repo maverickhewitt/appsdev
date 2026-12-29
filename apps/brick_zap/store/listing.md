@@ -20,6 +20,7 @@ closer to the red line.
 ★ 2x speed and a recall button, so long volleys never drag
 ★ 10 ball skins to buy with gems you collect while playing
 ★ Your run is saved after every volley: stop and continue any time
+★ Arcade background music, with its own off switch
 ★ No timer, no internet needed to play
 
 Need a hand? Watch an optional video to start a run with 10 extra balls, or to

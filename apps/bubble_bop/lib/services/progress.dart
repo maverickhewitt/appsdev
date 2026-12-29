@@ -25,6 +25,7 @@ class Progress {
   final _stars = List.filled(levels.length, 0);
 
   static const _kSound = 'sound';
+  static const _kMusic = 'music';
   static const _kVibration = 'vibration';
   static const _kShapes = 'shapes';
   static const _kHelp = 'help_seen';
@@ -35,6 +36,9 @@ class Progress {
 
   bool get sound => _prefs.getBool(_kSound) ?? true;
   set sound(bool v) => _prefs.setBool(_kSound, v);
+
+  bool get music => _prefs.getBool(_kMusic) ?? true;
+  set music(bool v) => _prefs.setBool(_kMusic, v);
 
   bool get vibration => _prefs.getBool(_kVibration) ?? true;
   set vibration(bool v) => _prefs.setBool(_kVibration, v);

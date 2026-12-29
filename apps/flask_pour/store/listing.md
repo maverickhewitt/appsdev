@@ -21,6 +21,7 @@ with 3 colors and slowly grow to 11, so there is always something to think about
 ★ 3 free undos on every try, and start over whenever you like
 ★ Warns you when it finds that a position can no longer be won
 ★ Color symbols: an optional shape on every color if some colors look alike to you
+★ Calm background music, with its own off switch
 ★ No timer, no lives, no internet needed
 ★ Your puzzle is saved, so you can go on where you stopped
 

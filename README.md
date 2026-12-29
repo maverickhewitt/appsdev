@@ -8,7 +8,7 @@ apps/<app_name>/        one Flutter app per folder (package com.mavdevelopment.<
   store/                Play listing text, icon, feature graphic, privacy policy
 packages/mav_ads/       shared AdMob + GDPR consent (UMP) code used by every app
 packages/mav_store_kit/ dev-only: draws store pictures and icons from the real app
-scripts/                helper scripts (keystore creation, sound effects)
+scripts/                helper scripts (keystore creation, sound effects, music)
 .github/scripts/        emulator crash test + Play Console upload used by CI
 .github/workflows/      CI: "Check" on every push, "Build Android App Bundle" on demand
 ```

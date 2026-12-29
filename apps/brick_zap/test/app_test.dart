@@ -34,9 +34,11 @@ void main() {
       MaterialApp(theme: buildTheme(), home: const SettingsScreen()),
     );
     await tester.tap(find.text('Sound'));
+    await tester.tap(find.text('Music'));
     await tester.tap(find.text('Vibration'));
     await tester.pumpAndSettle();
     expect(Progress.instance.sound, isFalse);
+    expect(Progress.instance.music, isFalse);
     expect(Progress.instance.vibration, isFalse);
     await tester.scrollUntilVisible(find.text('Ad privacy settings'), 80);
     expect(find.text('Privacy policy'), findsOneWidget);

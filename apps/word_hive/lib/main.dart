@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ads_config.dart';
 import 'screens/home_screen.dart';
+import 'services/music.dart';
 import 'services/progress.dart';
 import 'theme.dart';
 
@@ -12,6 +13,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Progress.load();
   runApp(const WordHiveApp());
+  Music.instance?.start();
   // Consent + ads start after the first frame so the app opens instantly.
   MavAds.instance.init(ids: releaseAdUnits, policy: adPolicy);
 }

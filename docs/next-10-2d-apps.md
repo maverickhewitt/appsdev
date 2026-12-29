@@ -29,7 +29,7 @@ Flutter 3.50 `package:material_ui/material_ui.dart`, Gradle signing, store asset
 | 2 | **Sum Grid: Crossmath Puzzle** | `apps/sum_grid` | `com.mavdevelopment.sumgrid` | Games – Puzzle | https://maverickhewitt.github.io/MavDevelopment/sumgrid-privacypolicy.html |
 | 3 | **Ten Pop: Number Match Puzzle** | `apps/ten_pop` | `com.mavdevelopment.tenpop` | Games – Puzzle | https://maverickhewitt.github.io/MavDevelopment/tenpop-privacypolicy.html |
 | 4 | **Crown Grid: Queens Logic** | `apps/crown_grid` | `com.mavdevelopment.crowngrid` | Games – Puzzle | https://maverickhewitt.github.io/MavDevelopment/crowngrid-privacypolicy.html |
-| 5 | **Nono Bloom: Nonogram Picross** | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | Games – Puzzle | https://maverickhewitt.github.io/MavDevelopment/nonobloom-privacypolicy.html |
+| 5 | **Nono Bloom: Nonogram Puzzle** | `apps/nono_bloom` | `com.mavdevelopment.nonobloom` | Games – Puzzle | https://maverickhewitt.github.io/MavDevelopment/nonobloom-privacypolicy.html |
 | 6 | **Word Hive: Word Connect Wheel** | `apps/word_hive` | `com.mavdevelopment.wordhive` | Games – Word | https://maverickhewitt.github.io/MavDevelopment/wordhive-privacypolicy.html |
 | 7 | **Crate Slide: Unblock Puzzle** | `apps/crate_slide` | `com.mavdevelopment.crateslide` | Games – Puzzle | https://maverickhewitt.github.io/MavDevelopment/crateslide-privacypolicy.html |
 | 8 | **Bubble Bop: Bubble Shooter** | `apps/bubble_bop` | `com.mavdevelopment.bubblebop` | Games – Arcade | https://maverickhewitt.github.io/MavDevelopment/bubblebop-privacypolicy.html |
@@ -103,9 +103,9 @@ Already written into each `apps/<app>/lib/ads_config.dart`. Keep these exact val
 - **Rewarded ad hooks:** Smart Logic Hint (highlights a deducible cell and explains why) or Undo Mistake / Reveal Conflict.
 - **Interstitials:** Between solved boards (every 3rd, ≥2 min).
 
-### 5. Nono Bloom: Nonogram Picross (`apps/nono_bloom`)
+### 5. Nono Bloom: Nonogram Puzzle (`apps/nono_bloom`)
 - **Palette:** Cozy botanical sage & terracotta (`#16A34A` / `#EA580C` / `#F7FEE7`).
-- **Gameplay:** Classic Picross / Nonogram pixel-art deduction: row and column number clues tell players which squares to fill to reveal colorful 2D pixel-art icons (flowers, animals, food, objects). Toggle between **Fill** and **Cross (`×`)** mode with drag-painting and 3-heart mistake protection.
+- **Gameplay:** Classic nonogram pixel-art deduction: row and column number clues tell players which squares to fill to reveal colorful 2D pixel-art icons (flowers, animals, food, objects). Toggle between **Fill** and **Cross (`×`)** mode with drag-painting and 3-heart mistake protection.
 - **Progression:** Curated + procedurally verified pixel-art packs across `5×5`, `10×10`, and `15×15` grids, unlocked gallery of completed colored artworks, and **Daily Picture**.
 - **Rewarded ad hooks:** Restore hearts on 3 mistakes (continue puzzle) or Reveal 1 Cell Hint.
 - **Interstitials:** Between completed puzzles (every 2nd, ≥3 min).

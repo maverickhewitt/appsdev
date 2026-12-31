@@ -10,7 +10,8 @@ Prank your friends with a fake video call they'll never forget!
 
 Pick a caller, choose when they should call, and hand your phone to a friend.
 The phone rings with a real-looking incoming call screen — and when they
-answer, the character talks to them on a video call!
+answer, the character talks to them on a video call — and answers when your
+friend talks back!
 
 📞 Callers
 ★ Santa Claus — checks if you've been naughty or nice
@@ -25,7 +26,8 @@ answer, the character talks to them on a video call!
 ★ Your front camera shows in the corner, just like a real video call
 ★ Schedule the call: now, in 10 seconds, 30 seconds, 1 or 5 minutes
 ★ Hide-screen mode so the prank looks real
-★ Animated, talking characters
+★ Animated characters with real recorded voices, music and jump-scare sounds
+★ Callers listen: talk to them and they answer back
 
 For entertainment only — all calls are fake and no real call is made.
 
@@ -38,7 +40,9 @@ character list, character screen, incoming call, video call (Santa), voice call.
 → answer the questionnaire honestly; typically "Everyone 10+"/PEGI 7.
 **Data safety:** Device or other IDs (advertising ID) collected by AdMob for
 advertising/analytics; encrypted in transit; not sold. Camera is used on-device
-only and never collected or shared (declare "not collected").
+only and never collected or shared (declare "not collected"). The microphone
+(Audio) is also on-device only: just the loudness is measured in memory, nothing
+is recorded, saved or sent (declare "not collected").
 **Target audience:** 13+ (do NOT select under-13 age groups; Santa appeals to
 kids but keeping 13+ avoids Families policy requirements — make sure listing
 text and screenshots are not aimed at young children).

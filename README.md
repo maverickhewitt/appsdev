@@ -17,7 +17,7 @@ scripts/                helper scripts (keystore creation, sound effects, music)
 |---|---|---|---|
 | Arrow Exit: Tap Escape Puzzle | `apps/arrow_exit` | `com.mavdevelopment.arrowexit` | v1.0.1 — ready (AdMob IDs set) |
 | Sortify: Ball Sort Puzzle | `apps/sortify` | `com.mavdevelopment.sortify` | v1.0.1 — ready (AdMob IDs set) |
-| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.0.1 — ready (AdMob IDs set) |
+| Prank Call: Fake Video Call | `apps/prank_call` | `com.mavdevelopment.prankcall` | v1.1.0 — ready (AdMob IDs set) |
 | Bolt Drop: Screw Puzzle | `apps/bolt_drop` | `com.mavdevelopment.boltdrop` | v1.0.1 — ready (AdMob IDs set) |
 | Block Fit: Block Puzzle Game | `apps/block_fit` | `com.mavdevelopment.blockfit` | v1.0.1 — ready (AdMob IDs set) |
 | Word Seek: Word Search Puzzle | `apps/word_seek` | `com.mavdevelopment.wordseek` | v1.0.1 — ready (AdMob IDs set) |

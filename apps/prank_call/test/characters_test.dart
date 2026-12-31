@@ -17,7 +17,11 @@ void main() {
 
   testWidgets('every character face paints in every state', (tester) async {
     for (final c in characters) {
-      for (final (speaking, scare) in [(false, 0.0), (true, 0.0), (true, 0.7)]) {
+      for (final (speaking, scare) in [
+        (false, 0.0),
+        (true, 0.0),
+        (true, 0.7),
+      ]) {
         await tester.pumpWidget(
           Directionality(
             textDirection: TextDirection.ltr,

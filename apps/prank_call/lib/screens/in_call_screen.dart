@@ -1,20 +1,21 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../characters/character.dart';
 import '../characters/face.dart';
+import '../services/call_audio.dart';
+import '../services/conversation.dart';
+import '../services/ear.dart';
 import '../services/progress.dart';
 import '../services/voice.dart';
 import '../theme.dart';
 
 const _sys = TextStyle(fontFamily: 'Roboto', color: Colors.white);
 
-/// The call itself: the character talks through its lines, then hangs up.
+/// The call itself: the character talks, listens and answers, then hangs up.
 class InCallScreen extends StatefulWidget {
   const InCallScreen({super.key, required this.character, required this.video});
   final Character character;
@@ -25,8 +26,11 @@ class InCallScreen extends StatefulWidget {
 }
 
 class _InCallScreenState extends State<InCallScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   final _voice = Voice();
+  final _audio = CallAudio();
+  final _ear = Ear();
+  bool _micAllowed = false;
   late final AnimationController _scare = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 180),
@@ -48,20 +52,28 @@ class _InCallScreenState extends State<InCallScreen>
   @override
   void initState() {
     super.initState();
-    WakelockPlus.enable();
+    WidgetsBinding.instance.addObserver(this);
     if (widget.video) _startCamera();
     _run();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _ended = true;
     _clock?.cancel();
-    _voice.stop();
+    _voice.dispose();
+    _audio.dispose();
+    _ear.dispose();
     _scare.dispose();
     _camera?.dispose();
-    WakelockPlus.disable();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Never keep the microphone or the voice on behind the owner's back.
+    if (state == AppLifecycleState.paused) _hangUp();
   }
 
   // ----------------------------------------------------------------- camera
@@ -112,26 +124,51 @@ class _InCallScreenState extends State<InCallScreen>
   // ----------------------------------------------------------------- script
 
   Future<void> _run() async {
-    await _voice.init();
+    unawaited(_voice.init());
     await Future<void>.delayed(const Duration(milliseconds: 1300));
     if (_ended) return;
     setState(() => _connected = true);
+    // Sound never holds up the call, whatever the phone does with it.
+    unawaited(_audio.start(c.id, music: Progress.instance.music));
+    if (Progress.instance.talkBack) _micAllowed = await _ear.start();
+    if (_ended) return;
+    if (_micAllowed && _muted) await _ear.stop();
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() => _seconds++);
     });
-    final rnd = Random();
-    await Future<void>.delayed(const Duration(milliseconds: 700));
-    for (final line in c.lines) {
-      if (_ended) return;
-      if (line.scare) _jumpScare();
-      await _voice.say(line.text, pitch: c.pitch, rate: c.rate);
-      if (_ended) return;
-      // "Listening" pause between lines, like a real conversation.
-      await Future<void>.delayed(
-        Duration(milliseconds: 1200 + rnd.nextInt(1300)),
-      );
-    }
-    if (!_ended) _hangUp();
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await Conversation(
+      c,
+      say: (clip, text) => _voice.say(clip, text, pitch: c.pitch, rate: c.rate),
+      listen: _listen,
+      canHear: () => _micAllowed,
+      stopped: () => _ended,
+      onScare: _jumpScare,
+    ).run();
+    if (_ended) return;
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    _hangUp();
+  }
+
+  Future<bool> _listen(Duration patience) async {
+    unawaited(_audio.setListening(true));
+    final heard = await _ear.listen(patience);
+    if (!_ended) unawaited(_audio.setListening(false));
+    return heard;
+  }
+
+  void _toggleMute() {
+    setState(() => _muted = !_muted);
+    if (!_micAllowed || _ended) return;
+    unawaited(_muted ? _ear.stop() : _ear.start());
+  }
+
+  /// [off] is the volume with the speaker button off.
+  void _toggleSpeaker(double off) {
+    setState(() => _speaker = !_speaker);
+    final volume = _speaker ? 1.0 : off;
+    unawaited(_voice.setVolume(volume));
+    unawaited(_audio.setSpeaker(volume));
   }
 
   Future<void> _jumpScare() async {
@@ -143,6 +180,7 @@ class _InCallScreenState extends State<InCallScreen>
       );
       Future.delayed(const Duration(milliseconds: 240), HapticFeedback.vibrate);
     }
+    _audio.scare();
     await _scare.forward(from: 0);
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (mounted) await _scare.reverse();
@@ -152,11 +190,12 @@ class _InCallScreenState extends State<InCallScreen>
     if (_ended) return;
     _ended = true;
     _clock?.cancel();
-    await _voice.stop();
-    if (!mounted) return;
-    setState(() {});
+    if (mounted) setState(() {});
+    unawaited(_ear.stop());
+    unawaited(_voice.stop());
+    unawaited(_audio.hangUp());
     await Future<void>.delayed(const Duration(milliseconds: 1100));
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) Navigator.of(context).pop(true);
   }
 
   String get _time {
@@ -273,7 +312,7 @@ class _InCallScreenState extends State<InCallScreen>
                   _CallButton(
                     icon: _muted ? Icons.mic_off_rounded : Icons.mic_rounded,
                     active: _muted,
-                    onTap: () => setState(() => _muted = !_muted),
+                    onTap: _toggleMute,
                   ),
                   _CallButton(
                     icon: Icons.flip_camera_ios_rounded,
@@ -290,7 +329,7 @@ class _InCallScreenState extends State<InCallScreen>
                         ? Icons.volume_up_rounded
                         : Icons.volume_off_rounded,
                     active: !_speaker,
-                    onTap: () => setState(() => _speaker = !_speaker),
+                    onTap: () => _toggleSpeaker(0),
                   ),
                 ],
               ),
@@ -366,7 +405,7 @@ class _InCallScreenState extends State<InCallScreen>
                     icon: _muted ? Icons.mic_off_rounded : Icons.mic_rounded,
                     label: 'Mute',
                     active: _muted,
-                    onTap: () => setState(() => _muted = !_muted),
+                    onTap: _toggleMute,
                   ),
                   const _CallButton(
                     icon: Icons.dialpad_rounded,
@@ -376,7 +415,7 @@ class _InCallScreenState extends State<InCallScreen>
                     icon: Icons.volume_up_rounded,
                     label: 'Speaker',
                     active: _speaker,
-                    onTap: () => setState(() => _speaker = !_speaker),
+                    onTap: () => _toggleSpeaker(0.35),
                   ),
                   const _CallButton(icon: Icons.add_call, label: 'Add call'),
                   const _CallButton(

@@ -2,25 +2,25 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../characters/character.dart';
 import '../characters/face.dart';
 import '../services/progress.dart';
 import '../services/ringer.dart';
 import '../theme.dart';
-import 'in_call_screen.dart';
 
-/// Realistic phone-style incoming call. Pops with `true` if answered.
+/// Realistic phone-style incoming call. Pops with `false` if declined.
 class IncomingCallScreen extends StatefulWidget {
   const IncomingCallScreen({
     super.key,
     required this.character,
     required this.video,
+    required this.onAccept,
   });
 
   final Character character;
   final bool video;
+  final VoidCallback onAccept;
 
   @override
   State<IncomingCallScreen> createState() => _IncomingCallScreenState();
@@ -34,11 +34,11 @@ class _IncomingCallScreenState extends State<IncomingCallScreen>
     duration: const Duration(milliseconds: 1600),
   )..repeat();
   Timer? _timeout;
+  bool _over = false;
 
   @override
   void initState() {
     super.initState();
-    WakelockPlus.enable();
     _ringer.start(vibrate: Progress.instance.vibration);
     // Like a real phone: stop ringing after 30 seconds.
     _timeout = Timer(const Duration(seconds: 30), () => _end(false));
@@ -49,25 +49,16 @@ class _IncomingCallScreenState extends State<IncomingCallScreen>
     _timeout?.cancel();
     _pulse.dispose();
     _ringer.dispose();
-    WakelockPlus.disable();
     super.dispose();
   }
 
   void _end(bool answered) {
+    if (_over || !mounted) return;
+    _over = true;
     _timeout?.cancel();
     _ringer.stop();
-    if (!mounted) return;
     if (answered) {
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder<void>(
-          pageBuilder: (_, _, _) =>
-              InCallScreen(character: widget.character, video: widget.video),
-          transitionDuration: const Duration(milliseconds: 250),
-          transitionsBuilder: (_, a, _, child) =>
-              FadeTransition(opacity: a, child: child),
-        ),
-        result: true,
-      );
+      widget.onAccept();
     } else {
       Navigator.of(context).pop(false);
     }

@@ -14,6 +14,18 @@ class Progress {
   bool get vibration => _prefs.getBool('vibration') ?? true;
   set vibration(bool v) => _prefs.setBool('vibration', v);
 
+  /// Characters listen and answer (needs the microphone).
+  bool get talkBack => _prefs.getBool('talk_back') ?? true;
+  set talkBack(bool v) => _prefs.setBool('talk_back', v);
+
+  /// The microphone question was shown before the first call.
+  bool get micAsked => _prefs.getBool('mic_asked') ?? false;
+  set micAsked(bool v) => _prefs.setBool('mic_asked', v);
+
+  /// Background music during calls.
+  bool get music => _prefs.getBool('music') ?? true;
+  set music(bool v) => _prefs.setBool('music', v);
+
   int get calls => _prefs.getInt('calls') ?? 0;
   void addCall() => _prefs.setInt('calls', calls + 1);
 

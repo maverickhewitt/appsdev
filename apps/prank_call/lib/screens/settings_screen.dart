@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../ads_config.dart';
+import '../services/ear.dart';
 import '../services/progress.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -16,6 +17,37 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   void _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+  Future<void> _setTalkBack(bool on) async {
+    final p = Progress.instance;
+    setState(() => p.talkBack = on);
+    if (!on) return;
+    p.micAsked = true;
+    if (await Ear.allowed(ask: true) || !mounted) return;
+    setState(() => p.talkBack = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Allow the microphone for Prank Call in phone settings.'),
+      ),
+    );
+  }
+
+  Widget _switch(
+    String title,
+    IconData icon,
+    bool value,
+    ValueChanged<bool> onChanged, {
+    String? subtitle,
+  }) => SwitchListTile(
+    title: Text(
+      title,
+      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+    ),
+    subtitle: subtitle == null ? null : Text(subtitle),
+    secondary: Icon(icon, size: 28),
+    value: value,
+    onChanged: onChanged,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -39,14 +71,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 24),
               GamePanel(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: SwitchListTile(
-                  title: const Text(
-                    'Vibration',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: Column(
+                    children: [
+                      _switch(
+                        'Callers answer back',
+                        Icons.mic_rounded,
+                        p.talkBack,
+                        _setTalkBack,
+                        subtitle: 'Uses the microphone. Nothing is recorded.',
+                      ),
+                      _switch(
+                        'Call music',
+                        Icons.music_note_rounded,
+                        p.music,
+                        (v) => setState(() => p.music = v),
+                      ),
+                      _switch(
+                        'Vibration',
+                        Icons.vibration_rounded,
+                        p.vibration,
+                        (v) => setState(() => p.vibration = v),
+                      ),
+                    ],
                   ),
-                  secondary: const Icon(Icons.vibration_rounded, size: 28),
-                  value: p.vibration,
-                  onChanged: (v) => setState(() => p.vibration = v),
                 ),
               ),
               const SizedBox(height: 20),

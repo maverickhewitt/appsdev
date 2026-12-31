@@ -7,8 +7,9 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../characters/character.dart';
 import '../characters/face.dart';
+import '../services/ear.dart';
 import '../services/progress.dart';
-import 'incoming_call_screen.dart';
+import 'call_screen.dart';
 
 /// Character details: preview, call type and "call me in..." delay.
 class CharacterScreen extends StatefulWidget {
@@ -40,7 +41,46 @@ class _CharacterScreenState extends State<CharacterScreen> {
     }
   }
 
+  /// Asks once, before the phone changes hands, so that no permission question
+  /// pops up in front of the friend.
+  Future<void> _askForMicrophone() async {
+    final p = Progress.instance;
+    if (!p.talkBack || p.micAsked || await Ear.allowed(ask: false)) return;
+    if (!mounted) return;
+    final yes = await showGameDialog<bool>(
+      context: context,
+      icon: Icons.mic_rounded,
+      title: 'They answer back!',
+      message:
+          'With the microphone on, callers notice when your friend talks and '
+          'reply. Nothing is recorded or sent anywhere.',
+      actions: (ctx) => [
+        ChunkyButton(
+          label: 'Continue',
+          color: GameColors.lime,
+          onPressed: () => Navigator.of(ctx).pop(true),
+        ),
+        const SizedBox(height: 10),
+        ChunkyButton(
+          label: 'Not now',
+          color: GameColors.lilac,
+          height: 50,
+          fontSize: 20,
+          onPressed: () => Navigator.of(ctx).pop(false),
+        ),
+      ],
+    );
+    p.micAsked = true;
+    if (yes == true) {
+      await Ear.allowed(ask: true);
+    } else {
+      p.talkBack = false;
+    }
+  }
+
   Future<void> _call({required bool video}) async {
+    await _askForMicrophone();
+    if (!mounted) return;
     if (_delay > 0) {
       final ok = await Navigator.of(context).push<bool>(
         MaterialPageRoute(builder: (_) => _CountdownScreen(seconds: _delay)),
@@ -49,13 +89,15 @@ class _CharacterScreenState extends State<CharacterScreen> {
     }
     final answered = await Navigator.of(context).push<bool>(
       PageRouteBuilder(
-        pageBuilder: (_, _, _) =>
-            IncomingCallScreen(character: c, video: video),
+        pageBuilder: (_, _, _) => CallScreen(character: c, video: video),
         transitionDuration: Duration.zero,
       ),
     );
     if (!mounted) return;
     if (answered == true) Progress.instance.addCall();
+    // Leaving the app ends the call too; no ad while it is in the background.
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (state != null && state != AppLifecycleState.resumed) return;
     // A call (or declined call) just ended: natural break for an ad.
     MavAds.instance.showInterstitial();
   }
